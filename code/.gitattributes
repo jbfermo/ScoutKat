@@ -1,0 +1,4 @@
+models/bert/checkpoints/* !text !filter !merge !diff
+models/distilbert/checkpoints/* !text !filter !merge !diff
+models/bert/final_model/* filter=lfs diff=lfs merge=lfs -text
+models/distilbert/final_model/* filter=lfs diff=lfs merge=lfs -text

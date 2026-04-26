@@ -1,0 +1,246 @@
+/* custom header image position for info page: floating logo */
+.info-header-wrapper {
+    position: relative;
+}
+.info-header-logo {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 80px;
+    height: 80px;
+    margin: 0;
+    display: block;
+    z-index: 2;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-width: 300px;
+    max-width: 300px;
+    padding: 15px;
+    margin: 0;
+    background: #E3D1A6;
+}
+
+h3 {
+    font-size: 16px;
+    margin: 0 0 15px 0;
+    margin-bottom: 15px; 
+    text-align: center;
+    color: #333;
+}
+
+.risk-high {
+    background-color: #ffebee;
+    color: #d32f2f;
+    padding: 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.risk-low {
+    background-color: #f1f8e9;
+    color: #388e3c;
+    padding: 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.token-list {
+    font-size: 11px;
+    color: #666;
+    background: #f5f5f5;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+/* adding styles for the components box */
+.components-box {
+    margin-bottom: 15px; /* add spacing between boxes */
+    border: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    padding: 16px; 
+    border-radius: 15px; 
+    background-color: #EEEEEE; 
+}
+
+.header-box{
+    background-color:#F68345;
+    margin: 1px;
+    padding-left: 15px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 15px;
+    margin-bottom: 10px;
+}
+
+
+/* default header image positioning */
+.header-box img {
+    position: absolute;
+    bottom: 340px;
+    left: 50%;
+    transform: translateX(-80%);
+}
+
+/* specific styles for the header icon image */
+.loading-box .header-icon {
+    position: absolute;
+    top: 10px; 
+    left: 50%; /* center horizontally */
+    transform: translateX(-50%);
+}
+
+/* adding a container for side-by-side layout */
+.side-by-side {
+    display: flex;
+    gap: 15px; /* space between the boxes */
+}
+
+.side-by-side .components-box {
+    flex: 1; /* ensure equal width for both boxes */
+}
+
+.side-by-side .decorative-image {
+    width: 100px; 
+    height: auto; /* maintain aspect ratio */
+    border-radius: 2px; 
+    
+}
+
+.relative-container {
+    position: relative; /* set the container as the positioning context */
+}
+
+.relative-container .components-box {
+    margin-right:60px; /* add spacing to the right of the TokensBox */
+}
+
+.relative-container .decorative-image {
+    position: absolute; 
+    top: -20px; /* adjust to overlap with the top of confidence level box */
+    right: -28px; /* move the image to the right */
+    width: 120px; /* set the width of the image */
+    height: auto;
+    z-index: 1; /* set image to appear above other elements */
+}
+
+/* adding styles for risk level classification */
+.risk-classification {
+    display: inline-block; 
+    /* padding: 8px 12px; Add some padding for better appearance */
+    padding: 4px 8px;
+    margin-top: 4px;
+    border-radius: 12px; 
+    font-weight: bold; 
+    text-align: center; 
+    color: white; 
+}
+
+.risk-classification.high {
+    background-color: #d32f2f; /* red for high risk */
+}
+
+.risk-classification.medium {
+    background-color: #fbc02d; /* yellow for medium risk */
+}
+
+.risk-classification.low {
+    background-color: #388e3c; /* green for low risk */
+}
+
+
+.footer-box{
+    background-color:#008080;
+    margin: 1px;
+    padding-left: 15px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 15px;
+    margin-bottom: 0px;
+}
+
+
+.loading-box {
+    color: #FFFFFF; 
+    text-align: center;
+    border-radius: 15px;
+    font-size: 18px;
+    display: flex; /* enable flex layout */
+    flex-direction: column; /* stack children vertically */
+    align-items: center; 
+    justify-content: center; 
+    width: 100%; 
+    gap: 15px; /* add space between header-box and monitoring-box */
+}
+
+.loading-box .header-box,
+.loading-box .monitoring-box {
+    width: 100%; 
+    max-width: 300px; 
+    box-sizing: border-box; /* include padding and border in width calculation */
+    margin: 0; 
+}
+
+.loading-box .header-box {
+    padding-left: 15px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.loading-box .monitoring-box {
+    padding: 15px;
+}
+
+.monitoring-box {
+    position: relative; /* set as positioning context for the image */
+    background-color: #58C7C6; 
+    border-radius: 15px;
+    margin-top: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+    text-align: left; 
+    font-size: 14px; 
+}
+
+.monitoring-box img {
+    position: absolute; /* position relative to the monitoring-box */
+    top: 6px; /* move up to overlap the box */
+    right: -27px; /* move to the right */
+    width: 100px; 
+    height: auto; 
+    z-index: 1; 
+}
+
+.loading-box .decorative-image {
+    width: 100px; 
+    height: auto; 
+}
+
+.loading-box .header-icon {
+    position: absolute;
+    top: 10px; 
+    left: 50%; 
+    transform: translateX(-50%);
+}
+
+.loading-box .monitoring-image {
+    position: absolute;
+    bottom: 3px; /* overlap the bottom edge */
+    left: 70%; 
+}
+
+.monitoring-box img {
+    display: block; 
+    margin: 0 auto; /* center the image horizontally */
+    max-width: 100%; 
+    height: auto; 
+}
+
+body.loading-active {
+    background-color: #008080; /* change background when loading */
+    overflow: hidden; /* Prevent scrolling */
+}

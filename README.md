@@ -1,8 +1,7 @@
-# My Special Problem: An example of CMSC 190 GitHub Repository
-Authors: Juan D. Cruz and Adviser' S. Name
+# Explainable Lightweight AI Assistant for Detecting Privacy Leaks in Social Media Posts
+Authors: Jesella B. Fermo and Joseph Anthony C. Hermocilla
 
-This is the abstract of my special problem. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut congue, diam molestie pellentesque feugiat, lorem libero vehicula lorem, eget accumsan magna mi non sem. Aliquam erat volutpat. Aliquam scelerisque sagittis mi sed consequat. Ut vestibulum ullamcorper fermentum. Vivamus eu efficitur nunc, quis tempus libero. Aliquam condimentum posuere sem, vitae auctor purus tempus quis. Aenean laoreet nulla pretium mauris faucibus gravida. Nunc interdum, tortor at tempus egestas, velit eros bibendum dui, a malesuada mi lectus ut ante. Praesent ac turpis gravida, tincidunt tellus vitae, volutpat tortor.
+Sharing sensitive information on social media puts users' privacy at risk. Existing privacy leak detection systems involve often trade offs in accuracy, efficiency, and interpretability, which restricts  use across all devices. This study presents a lightweight, explainable AI assistant that uses a DistilBERT-based classifier combined with SHAP explainability techniques to detect and transparently explain privacy risks in social media posts in real time. Implemented as a browser extension, the system offers user-friendly feedback by highlighting sensitive content prior to sharing. Evaluation against BERT-base and rule-based baselines will measure accuracy, latency, and user-centered explainability. User studies are conducted to assess trust and usability. This lightweight solution addresses the need for an accessible tool to allow users to safeguard their privacy in dynamic social environments. 
 
-Keywords: template, submission, repository, example
-
+Keywords: Privacy Risk Detection, Explainable Artificial Intelligence, Natural Language Processing, Browser Extension, Social Media, DistilBERT, SHAP, XAI
 Read [How To Document](HOWTO.md) for more details.

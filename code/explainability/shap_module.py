@@ -1,4 +1,8 @@
 import shap
+import logging
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 # creates SHAP explainer for classification of text
 def create_shap_explainer(predict_function, tokenizer, background_texts=None):

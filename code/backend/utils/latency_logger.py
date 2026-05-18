@@ -1,13 +1,11 @@
-"""Latency logging utility for tracking model and explanation performance."""
-
+# Latency logger utility for model and explanation performance tracking
 import json
 import os
 from datetime import datetime
 from pathlib import Path
 
-
+#log latency metrics to a JSON file for batch analysis
 class LatencyLogger:
-    """Logs latency metrics to a JSON file for batch analysis."""
     
     def __init__(self, log_file="latency_log.json"):
         self.log_file = log_file
@@ -16,18 +14,10 @@ class LatencyLogger:
         if log_dir and not os.path.exists(log_dir):
             os.makedirs(log_dir, exist_ok=True)
     
+    #log a prediction with its latencies and optional metadata
     def log_prediction(self, model_latency, explanation_latency, 
                        total_latency, text_length, label=None, confidence=None):
-        """Log a prediction with its latencies.
-        
-        Args:
-            model_latency: Time taken by model prediction (seconds)
-            explanation_latency: Time taken by explanation generation (seconds)
-            total_latency: Total time for the full prediction pipeline (seconds)
-            text_length: Length of the input text
-            label: Predicted label (optional)
-            confidence: Confidence score (optional)
-        """
+
         log_entry = {
             "timestamp": datetime.now().isoformat(),
             "model_latency": round(model_latency, 6),
@@ -48,12 +38,9 @@ class LatencyLogger:
             print(f"Failed to log latency: {e}")
     
     @staticmethod
+
+    # compute statistics from accumulated latency logs
     def compute_statistics(log_file="latency_log.json"):
-        """Compute statistics from accumulated latency logs.
-        
-        Returns:
-            dict: Statistics for model_latency, explanation_latency, and total_latency
-        """
         import numpy as np
         
         if not os.path.exists(log_file):
@@ -110,5 +97,5 @@ class LatencyLogger:
         return stats
 
 
-# Create a global logger instance
+# create a global logger instance
 latency_logger = LatencyLogger()

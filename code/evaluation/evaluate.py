@@ -9,7 +9,7 @@ import shap
 import numpy as np
 import os
 
-#evaluate bert or distillbert , returns accuracy, classification report, predictions list, and explanations list
+#evaluate bert or distillbert, returns accuracy, classification report, predictions list, and explanations list
 def evaluate_model(model_type: str, model_dir: str, test_csv: str, batch_size=16, max_length=128):
     device = torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
     print(f"Using device: {device}")
@@ -170,7 +170,7 @@ def _generate_shap_global_plots(texts, explanations, output_dir):
         plt.close()
         print(f"Saved SHAP summary bar plot to {plot_path}")
         
-        # Create text file with full token rankings
+        # create text file with full token rankings
         rankings_path = os.path.join(output_dir, 'shap_token_rankings.txt')
         with open(rankings_path, 'w') as f:
             f.write("Token Importance Rankings (Global)\n")

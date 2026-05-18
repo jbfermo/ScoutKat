@@ -35,7 +35,7 @@ def predict_text(text: str):
     label = "risk" if predicted_class == 1 else "safe"
     return label, float(confidence)
 
-#Predict class and measure latency.
+#predict class and measure latency.
 def predict_with_latency(text: str):
     start_time = time.time()
     predicted_class, _, _ = _tokenize_and_predict(text)

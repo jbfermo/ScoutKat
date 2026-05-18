@@ -28,7 +28,29 @@ function highlightOverlay(input, tokens, classificationResult) {
 
     if (!text.trim()) return;
 
-    const safeTokens = tokens
+    // convert different token formats to [token, score] pairs
+    let tokenArray = [];
+    
+    if (Array.isArray(tokens)) {
+        tokens.forEach(item => {
+            if (Array.isArray(item) && item.length >= 2) {
+                // Format: [token, score]
+                tokenArray.push([item[0], item[1]]);
+            } else if (item && typeof item === 'object' && item.token) {
+                // Format: {token, score, direction}
+                tokenArray.push([item.token, item.score]);
+            }
+        });
+    } else if (tokens && typeof tokens === 'object') {
+        // Format: {token1: score1, token2: score2}
+        tokenArray = Object.entries(tokens).map(([token, score]) => [token, parseFloat(score)]);
+    }
+
+    if (!Array.isArray(tokenArray) || tokenArray.length === 0) {
+        return;
+    }
+
+    const safeTokens = tokenArray
         .filter(([t]) => t && t.trim())
         .sort((a, b) => b[0].length - a[0].length);
 
@@ -157,29 +179,30 @@ function injectStyles() {
     const style = document.createElement("style");
     style.id = "risk-detector-styles";
     style.textContent = `
-        .risk-high-token {
-            text-decoration: underline;
-            text-decoration-color: red !important;;
-            text-decoration-thickness: 2px;
-            text-underline-offset: 3px;
-        }
-
-        .risk-low-token {
-            text-decoration: underline;
-            text-decoration-color: orange;
-            text-decoration-thickness: 1.5px;
-            text-underline-offset: 3px;
-        }
-
         .risk-overlay {
             color: transparent;
             background: transparent;
             z-index: 2147483647 !important; /* max safe z-index */
+            position: fixed !important;
+            pointer-events: none;
         }
 
         .risk-overlay span {
             color: transparent;
             pointer-events: auto;
+            cursor: pointer;
+        }
+
+        .risk-high-token {
+            background-color: rgba(255, 0, 0, 0.3) !important;
+            border-bottom: 2px solid red !important;
+            padding-bottom: 1px;
+        }
+
+        .risk-low-token {
+            background-color: rgba(255, 165, 0, 0.2) !important;
+            border-bottom: 1.5px solid orange !important;
+            padding-bottom: 1px;
         }
 
         input:focus,

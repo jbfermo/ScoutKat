@@ -16,18 +16,28 @@ function App() {
   const [data, setData] = useState(null);
   const [tokenDetails, setTokenDetails] = useState(null);
   const [showInfo, setShowInfo] = useState(false);
+  const [includeLLM, setIncludeLLM] = useState(false);
 
   useEffect(() => {
-    console.log("Fetching data...");
+    // Load LLM preference from storage (safely)
+    if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
+      chrome.storage.local.get(["includeLLMExplanation"], (result) => {
+        if (result.includeLLMExplanation !== undefined) {
+          setIncludeLLM(result.includeLLMExplanation);
+        }
+      });
+    }
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       if (tabs?.[0]) {
         chrome.tabs.sendMessage(
           tabs[0].id,
           { type: "GET_LAST_RESULT" },
           (response) => {
-            console.log("Response received:", response);
+            // Handle chrome.runtime.lastError
+            if (chrome.runtime.lastError) {
+              return;
+            }
             if (response) {
-              console.log("Data in App:", response);
               setData(response);
             }
           }
@@ -38,7 +48,6 @@ function App() {
     // listen for updates
     const handleMessage = (request) => {
       if (request.type === "RISK_UPDATE") {
-        console.log("RISK_UPDATE received in popup:", request.data);
         setData(request.data);
       }
       if (request.type === "TOKEN_CLICKED") {
@@ -53,6 +62,24 @@ function App() {
       chrome.runtime.onMessage.removeListener(handleMessage);
     };
   }, []);
+
+  const handleLLMToggle = (checked) => {
+    setIncludeLLM(checked);
+    if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
+      chrome.storage.local.set({ includeLLMExplanation: checked });
+    }
+    // Notify content script of preference change
+    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+      if (tabs?.[0]) {
+        chrome.tabs.sendMessage(
+          tabs[0].id,
+          { type: "LLM_PREFERENCE_CHANGED", includeLLM: checked }
+        ).catch(() => {
+          // error handling
+        });
+      }
+    });
+  };
 
   if (showInfo) {
     return (
@@ -88,6 +115,25 @@ function App() {
         confidence={data.confidence}
       />
       <TokensBox tokens={data.important_tokens} />
+      
+      {/* LLM Explanation Toggle */}
+      <div className="llm-explanation-container">
+        <label className="llm-toggle-label">
+          <input
+            type="checkbox"
+            checked={includeLLM}
+            onChange={(e) => handleLLMToggle(e.target.checked)}
+            className="llm-toggle-checkbox"
+          />
+          <span className="llm-toggle-text">AI Explanation</span>
+        </label>
+        {includeLLM && data.llm_interpretation && (
+          <div className="llm-interpretation">
+            <p className="llm-interpretation-text">{data.llm_interpretation}</p>
+          </div>
+        )}
+      </div>
+      
       <Footer />
     </div>
   );

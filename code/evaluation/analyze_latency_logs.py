@@ -121,7 +121,7 @@ def remove_outliers(data):
     removed = len(data) - len(cleaned)
     return cleaned, removed, lower, upper
 
-#Compute and print statistics after removing outliers
+#compute and print statistics after removing outliers
 def print_cleaned_statistics(log_file="latency_log.json"):
 
     if not os.path.exists(log_file):

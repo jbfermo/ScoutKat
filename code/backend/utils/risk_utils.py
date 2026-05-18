@@ -1,11 +1,8 @@
 # risk_utils.py
 
+# utility functions for risk categorization and mapping confidence to risk levels
 def categorize_risk(label: str, confidence: float) -> str:
-    """
-    Maps model confidence to a human-readable risk level.
-    For 'risk' predictions: Low/Medium/High Risk
-    For 'safe' predictions: Low/Medium/High Confidence Safe
-    """
+
     if label == "risk":
         if confidence < 0.6:
             return "Low Risk"

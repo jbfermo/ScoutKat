@@ -21,7 +21,7 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 # classification threshold
 RISK_THRESHOLD = 0.5
 
-# tokenizer configuration (consistent across all uses)
+# tokenizer configuration for model input  
 TOKENIZER_CONFIG = {
     "return_tensors": "pt",
     "truncation": True,

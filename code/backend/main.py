@@ -12,7 +12,7 @@ app = FastAPI(
     version="1.0"
 )
 
-# Add rate limiter to app state
+# add rate limiter to app state
 app.state.limiter = limiter
 
 # custom rate limit exceeded handler

@@ -130,7 +130,7 @@ model.to(device)
 model.eval()
 
 # sample texts for scalability testing
-sample_text = posts[0] if posts else "please call me at 555-1234, I live at 123 Main Street"
+sample_text = posts[0] if posts else "call me at 555, i live in Street"
 batch_texts = [posts[i % len(posts)] for i in range(16)]
 
 # get model name for display

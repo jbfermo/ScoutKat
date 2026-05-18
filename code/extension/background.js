@@ -8,7 +8,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 text: message.text,
-                use_sections: message.use_sections || false
+                use_sections: message.use_sections || false,
+                include_llm_explanation: message.include_llm_explanation || false
             })
         })
         .then(async res => {
@@ -27,7 +28,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
     if (message.type === "RISK_UPDATE") {
         // relay RISK_UPDATE from content script to popup
-        console.log("Background received RISK_UPDATE:", message.data);
         chrome.runtime.sendMessage(message).catch(() => {
             // popup might not be open, ignore errors
         });

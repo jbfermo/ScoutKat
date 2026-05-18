@@ -17,7 +17,8 @@ REQUIRED_PACKAGES = [
     "openpyxl",
     "shap",
     "safetensors",
-    "slowapi"
+    "slowapi",
+    "requests"
 ]
 
 print("=" * 50)
@@ -61,9 +62,90 @@ else:
     print(f"✓ Model found at {MODEL_FILE}")
 
 
-# step 4: build React extension
+# step 4: check/start Ollama for LLM explanations
 print("\n" + "=" * 50)
-print("STEP 4: Building Chrome extension...")
+print("STEP 4: Checking Ollama for AI Explanations...")
+print("=" * 50)
+
+import requests
+import time as time_module
+import shutil
+
+OLLAMA_URL = "http://localhost:11434"
+OLLAMA_MODEL = "llama2"
+
+def check_ollama_available():
+    """Check if Ollama is running and has llama2 model"""
+    try:
+        response = requests.get(f"{OLLAMA_URL}/api/tags", timeout=2)
+        if response.status_code == 200:
+            models = response.json().get("models", [])
+            model_names = [m.get("name", "").split(":")[0] for m in models]
+            return OLLAMA_MODEL in model_names
+        return False
+    except:
+        return False
+
+def is_ollama_installed():
+    """Check if ollama command is available in PATH"""
+    return shutil.which("ollama") is not None
+
+def try_start_ollama():
+    """Attempt to start Ollama in the background"""
+    try:
+        if platform.system() == "Windows":
+            # On Windows, try to start Ollama if it's installed
+            subprocess.Popen(
+                ["ollama", "run", OLLAMA_MODEL],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                creationflags=subprocess.CREATE_NEW_CONSOLE
+            )
+        else:
+            # On Linux/Mac, start in background
+            subprocess.Popen(
+                ["ollama", "run", OLLAMA_MODEL],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True
+            )
+        print(f"  ↻ Attempting to start Ollama with '{OLLAMA_MODEL}' model...")
+        # Wait a moment for Ollama to start
+        for i in range(15):
+            time_module.sleep(1)
+            if check_ollama_available():
+                print(f"  ✓ Ollama started successfully!")
+                return True
+        return False
+    except Exception as e:
+        return False
+
+if check_ollama_available():
+    print(f"✓ Ollama is running with '{OLLAMA_MODEL}' model loaded")
+    print("  → AI explanations will be available in the extension")
+elif is_ollama_installed():
+    print(f"Ollama is installed but not currently running")
+    print("  Attempting to auto-start Ollama...")
+    if try_start_ollama():
+        print("  → AI explanations will be available in the extension")
+    else:
+        print("\n  ⚠ Ollama failed to auto-start. To enable AI explanations:")
+        print("  1. Manually run: ollama run llama2 (in a separate terminal)")
+        print("\n  The extension will work without Ollama,")
+        print("  but AI explanations will be unavailable.")
+else:
+    print(f"Ollama is not installed")
+    print("\n  To enable AI explanations:")
+    print("  1. Install Ollama from https://ollama.ai")
+    print("  2. Run: ollama pull llama2")
+    print("  3. Run: ollama run llama2 (in a separate terminal)")
+    print("\n  The extension will work without Ollama,")
+    print("  but AI explanations will be unavailable.")
+
+
+# step 5: build React extension
+print("\n" + "=" * 50)
+print("STEP 5: Building Chrome extension...")
 print("=" * 50)
 
 extension_dir = "extension"
@@ -111,7 +193,7 @@ else:
 
 # step 5: start FastAPI backend
 print("\n" + "=" * 50)
-print("STEP 5: Starting FastAPI backend...")
+print("STEP 6: Starting FastAPI backend...")
 print("=" * 50)
 
 print("\nBackend will start on: http://127.0.0.1:8000")
@@ -131,10 +213,20 @@ try:
     subprocess.run(cmd)
 except KeyboardInterrupt:
     print("\n\n✓ Backend stopped successfully")
-    print("\nNext steps:")
-    print("1. Load the extension in Chrome:")
+    print("\n" + "=" * 50)
+    print("NEXT STEPS - Setting up the Chrome Extension:")
+    print("=" * 50)
+    print("\n1. Load the extension in Chrome:")
     print(f"   - Go to chrome://extensions/")
-    print(f"   - Enable 'Developer mode'")
+    print(f"   - Enable 'Developer mode' (top-right toggle)")
     print(f"   - Click 'Load unpacked'")
     print(f"   - Select: {os.path.abspath(extension_dir)}")
-    print("\n2. Test the extension on any website with text fields")
+    print("\n2. Test the extension:")
+    print("   - Go to any website with text fields")
+    print("   - Type some text and watch for risk analysis")
+    print("   - Click the extension icon to see details")
+    print("\n3. (Optional) Enable AI Explanations:")
+    print("   - Open a separate terminal")
+    print("   - Run: ollama run llama2")
+    print("   - Toggle 'AI Explanation' in the extension popup")
+    print("\n" + "=" * 50)

@@ -1,26 +1,32 @@
 // content/content.js
 
 let lastResult = null;
+let lastClassifiedText = null;
+let includeLLMExplanation = false;
 
 // minimum length of trimmed text before sending to backend
 const MIN_LENGTH_FOR_CLASSIFICATION = 15;
+
+// load LLM preference on startup
+chrome.storage.local.get(["includeLLMExplanation"], (result) => {
+    if (result.includeLLMExplanation !== undefined) {
+        includeLLMExplanation = result.includeLLMExplanation;
+    }
+});
 
 // for sending text to background script proxy instead of fetching directly
 async function classifyText(text) {
     if (!text.trim()) return null;
 
-    //for logging
-    console.log("TEXT BEING SENT TO BACKEND:", JSON.stringify(text));
+    // store the text for later re-classification if LLM preference changes
+    lastClassifiedText = text;
 
     return new Promise((resolve, reject) => {
         chrome.runtime.sendMessage(
-            { type: "FETCH_PREDICT", text, use_sections: false },
+            { type: "FETCH_PREDICT", text, use_sections: false, include_llm_explanation: includeLLMExplanation },
             (response) => {
                 if (response?.success) {
                     const data = response.data;
-
-                    // log the response for debugging
-                    console.log("BACKEND RESPONSE:", data);
 
                     lastResult = data;
 
@@ -31,7 +37,6 @@ async function classifyText(text) {
 
                     resolve(data);
                 } else {
-                    console.error("API call failed:", response?.error);
                     reject(new Error(response?.error || "Unknown error"));
                 }
             }
@@ -43,15 +48,13 @@ async function classifyText(text) {
 function handleInputEvent(event) {
     const input = event.target;
     const text = input.value !== undefined ? input.value : input.textContent;
-    console.log("handleInputEvent fired. Current text:", JSON.stringify(text), "Trimmed:", JSON.stringify(text.trim()));
 
     if (!text.trim()) {
-        console.log("TEXT IS EMPTY - clearing highlights and sending RISK_UPDATE: null");
-        // Immediately remove highlights
+        // immediately remove highlights
         if (typeof removeHighlights === "function") {
             removeHighlights(input);
         }
-        // Remove all risk overlays on the page as a safety measure
+        // remove all risk overlays on the page as a safety measure
         document.querySelectorAll(".risk-overlay").forEach((el) => el.remove());
 
         chrome.runtime.sendMessage({ type: "RISK_UPDATE", data: null });
@@ -91,7 +94,7 @@ function handleInputEvent(event) {
             // remember what was last classified for this input, regardless of risk
             input._lastClassifiedText = trimmedLatest;
 
-            // Only highlight if model predicts risk
+            // only highlight if model predicts risk
             if (
                 result &&
                 result.prediction === "risk" &&
@@ -104,7 +107,7 @@ function handleInputEvent(event) {
                 if (typeof removeHighlights === "function") removeHighlights(input);
             }
         } catch (error) {
-            console.error("Classification error:", error);
+            // error handling
         }
     }, 800); // wait 800ms after typing stops before classifying
 }
@@ -130,7 +133,25 @@ attachListeners();
 
 // for handling popup requests for last classification
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-    if (request.type === "GET_LAST_RESULT") {
-        sendResponse(lastResult);
+    try {
+        if (request.type === "GET_LAST_RESULT") {
+            sendResponse(lastResult);
+            return true;
+        }
+        if (request.type === "LLM_PREFERENCE_CHANGED") {
+            includeLLMExplanation = request.includeLLM;
+            
+            // if last classified text exists, re-classify with the new preference
+            if (lastClassifiedText) {
+                classifyText(lastClassifiedText).catch(error => {
+                    // error handling
+                });
+            }
+            
+            sendResponse({ success: true });
+            return true;
+        }
+    } catch (error) {
+        sendResponse(null);
     }
 });

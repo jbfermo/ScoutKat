@@ -8,6 +8,7 @@ import os
 from threading import RLock
 import logging
 from explainability.shap_module import create_shap_explainer, explain_with_shap
+from explainability.llm_interpreter import get_llm_interpreter
 
 # import shared model from backend services (avoid double loading)
 from backend.services.model_service import model, tokenizer, device
@@ -18,7 +19,7 @@ _shap_lock = RLock()
 
 
 # load background data for SHAP baseline
-def load_background_data(train_csv="data/processed/train.csv", num_samples=100):
+def load_background_data(train_csv="data/processed/train.csv", num_samples=20):
     try:
         df = pd.read_csv(train_csv)
         # sample up to num_samples for efficiency
@@ -42,7 +43,7 @@ def predict_proba(texts):
     # make sure everything is string
     texts = [str(t) for t in texts]
 
-    # Serialize tokenizer + model access to avoid race conditions in the tokenizer + keep SHAP consistent
+    # serialize tokenizer + model access to avoid race conditions in the tokenizer + keep SHAP consistent
     with _shap_lock:
         inputs = tokenizer(texts, **TOKENIZER_CONFIG_EXPLAIN).to(device)
 
@@ -70,7 +71,7 @@ def predict_label(text):
 
 
 # main explain function that returns dict with prediction, confidence, key tokens, and latency
-def explain(text, method="shap", top_k=10):
+def explain(text, method="shap", top_k=10, include_llm_interpretation=False):
 
     start_time = time.time()
 
@@ -89,12 +90,48 @@ def explain(text, method="shap", top_k=10):
     else:
         raise ValueError("Method must be 'shap'. LIME support has been removed.")
 
-    latency = time.time() - start_time
-
-    return {
+    result = {
         "prediction": "risk" if label == 1 else "safe",
         "confidence": round(confidence, 4),
         "explanation_method": method,
         "key_tokens": tokens,
-        "latency_sec": round(latency, 4)
+        "latency_sec": round(time.time() - start_time, 4)
     }
+
+    # optional: Add LLM interpretation if requested
+    if include_llm_interpretation:
+        logging.info("LLM Interpretation requested - generating explanation...")
+        llm = get_llm_interpreter()
+        
+        # convert tokens to new format with direction labels for LLM
+        predicted_class_idx = 1 if label == "risk" else 0
+        formatted_tokens = []
+        for token, score in tokens:
+            # determine direction based on sign and predicted class
+            if score > 0:
+                direction = "risk" if predicted_class_idx == 1 else "safe"
+            else:
+                direction = "safe" if predicted_class_idx == 1 else "risk"
+            
+            formatted_tokens.append({
+                "token": token,
+                "score": abs(score),
+                "direction": direction
+            })
+        
+        interpretation = llm.interpret_shap_results(
+            text,
+            formatted_tokens,
+            result["prediction"],
+            result["confidence"]
+        )
+        if interpretation:
+            result["llm_interpretation"] = interpretation
+            result["latency_sec"] = round(time.time() - start_time, 4)  # Update with LLM time
+            logging.info(f"LLM Interpretation generated in {result['latency_sec']}s")
+        else:
+            logging.warning("LLM Interpretation requested but not available")
+    else:
+        logging.debug("LLM Interpretation not requested")
+
+    return result

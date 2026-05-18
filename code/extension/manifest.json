@@ -3,7 +3,7 @@
   "name": "Privacy Risk Detector",
   "version": "1.0",
   "description": "Detect risky text on websites in real-time",
-  "permissions": ["activeTab", "scripting", "http://127.0.0.1:8000/*", "http://x.com/"],
+  "permissions": ["activeTab", "scripting", "storage", "http://127.0.0.1:8000/*", "http://x.com/"],
   "background": {
     "service_worker": "background.js"
   },

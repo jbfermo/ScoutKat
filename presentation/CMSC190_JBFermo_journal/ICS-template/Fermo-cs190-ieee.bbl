@@ -1,0 +1,150 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{#1}
+\csname url@rmstyle\endcsname
+\providecommand{\newblock}{\relax}
+\providecommand{\bibinfo}[2]{#2}
+\providecommand\BIBentrySTDinterwordspacing{\spaceskip=0pt\relax}
+\providecommand\BIBentryALTinterwordstretchfactor{4}
+\providecommand\BIBentryALTinterwordspacing{\spaceskip=\fontdimen2\font plus
+\BIBentryALTinterwordstretchfactor\fontdimen3\font minus
+  \fontdimen4\font\relax}
+\providecommand\BIBforeignlanguage[2]{{%
+\expandafter\ifx\csname l@#1\endcsname\relax
+\typeout{** WARNING: IEEEtran.bst: No hyphenation pattern has been}%
+\typeout{** loaded for the language `#1'. Using the pattern for}%
+\typeout{** the default language instead.}%
+\else
+\language=\csname l@#1\endcsname
+\fi
+#2}}
+
+\bibitem{Kepios2025}
+Kepios, ``Social media users,''
+  \url{https://datareportal.com/social-media-users}, 2025, accessed: October
+  12, 2025.
+
+\bibitem{MaChen2023}
+\BIBentryALTinterwordspacing
+S.~Ma and C.~Chen, ``Are digital natives overconfident in their privacy
+  literacy? discrepancy between self-assessed and actual privacy literacy, and
+  their impacts on privacy protection behavior,'' \emph{Frontiers in
+  Psychology}, vol. Volume 14 - 2023, 2023. [Online]. Available:
+  \url{https://doi.org/10.3389/fpsyg.2023.1224168}
+\BIBentrySTDinterwordspacing
+
+\bibitem{BARTH2017}
+\BIBentryALTinterwordspacing
+S.~Barth and M.~D. {de Jong}, ``The privacy paradox – investigating
+  discrepancies between expressed privacy concerns and actual online behavior
+  – a systematic literature review,'' \emph{Telematics and Informatics},
+  vol.~34, no.~7, pp. 1038--1058, 2017. [Online]. Available:
+  \url{https://www.sciencedirect.com/science/article/pii/S0736585317302022}
+\BIBentrySTDinterwordspacing
+
+\bibitem{KIM2023}
+\BIBentryALTinterwordspacing
+Y.~Kim, S.~H. Kim, R.~A. Peterson, and J.~Choi, ``Privacy concern and its
+  consequences: A meta-analysis,'' \emph{Technological Forecasting and Social
+  Change}, vol. 196, p. 122789, 2023. [Online]. Available:
+  \url{https://www.sciencedirect.com/science/article/pii/S0040162523004742}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Lumare07112024}
+\BIBentryALTinterwordspacing
+N.~Lumare, L.~Muradyan, and C.~Jansberg, ``Behind the screen: the relationship
+  between privacy concerns and social media usage,'' \emph{Journal of Marketing
+  Communications}, vol.~0, no.~0, pp. 1--16, 2024. [Online]. Available:
+  \url{https://doi.org/10.1080/13527266.2024.2424922}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Mahmoodi2018}
+\BIBentryALTinterwordspacing
+J.~Mahmoodi, J.~Čurdová, C.~Henking, M.~Kunz, K.~Matić, P.~Mohr, and
+  M.~Vovko, ``Internet users’ valuation of enhanced data protection on social
+  media: Which aspects of privacy are worth the most?'' \emph{Frontiers in
+  Psychology}, vol. Volume 9 - 2018, 2018. [Online]. Available:
+  \url{https://doi.org/10.3389/fpsyg.2018.01516}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Canfora2018}
+\BIBentryALTinterwordspacing
+G.~Canfora, A.~Di~Sorbo, E.~Emanuele, S.~Forootani, and C.~A. Visaggio, ``A
+  nlp-based solution to prevent from privacy leaks in social network posts,''
+  in \emph{Proceedings of the 13th International Conference on Availability,
+  Reliability and Security}, ser. ARES '18.\hskip 1em plus 0.5em minus
+  0.4em\relax New York, NY, USA: Association for Computing Machinery, 2018.
+  [Online]. Available: \url{https://doi.org/10.1145/3230833.3230845}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Bioglio2022Privacy}
+L.~Bioglio and R.~G. Pensa, ``Analysis and classification of privacy-sensitive
+  content in social media posts,'' \emph{EPJ Data Science}, vol.~11, no.~1,
+  2022.
+
+\bibitem{Pais2022NLPPlatform}
+S.~Pais, J.~Cordeiro, and M.~L. Jamil, ``Nlp-based platform as a service: A
+  brief review,'' \emph{Journal of Big Data}, vol.~9, no.~1, 2022.
+
+\bibitem{QORICH2025}
+\BIBentryALTinterwordspacing
+M.~Qorich and R.~{El Ouazzani}, ``Lightweight advanced deep-learning models for
+  stress detection on social media,'' \emph{Engineering Applications of
+  Artificial Intelligence}, vol. 140, p. 109720, 2025. [Online]. Available:
+  \url{https://www.sciencedirect.com/science/article/pii/S0952197624018785}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Rea2025Nona}
+R.~K. Rea and R.~D. Mercado, ``Nona: An nlp-powered mapping of service
+  interruptions using online public announcements,'' in \emph{2025 ICS
+  Undergraduate Research Symposium}.\hskip 1em plus 0.5em minus 0.4em\relax
+  Institute of Computer Science, University of the Philippines Los Baños,
+  2025, presented to the Faculty of the Institute of Computer Science,
+  University of the Philippines Los Baños in partial fulfillment of the
+  requirements for the Degree of Bachelor of Science in Computer Science.
+
+\bibitem{das2020}
+\BIBentryALTinterwordspacing
+A.~Das and P.~Rad, ``Opportunities and challenges in explainable artificial
+  intelligence (xai): A survey,'' 2020. [Online]. Available:
+  \url{https://arxiv.org/abs/2006.11371}
+\BIBentrySTDinterwordspacing
+
+\bibitem{BARREDOARRIETA202082}
+\BIBentryALTinterwordspacing
+A.~{Barredo Arrieta}, N.~Díaz-Rodríguez, J.~{Del Ser}, A.~Bennetot, S.~Tabik,
+  A.~Barbado, S.~Garcia, S.~Gil-Lopez, D.~Molina, R.~Benjamins, R.~Chatila, and
+  F.~Herrera, ``Explainable artificial intelligence (xai): Concepts,
+  taxonomies, opportunities and challenges toward responsible ai,''
+  \emph{Information Fusion}, vol.~58, pp. 82--115, 2020. [Online]. Available:
+  \url{https://www.sciencedirect.com/science/article/pii/S1566253519308103}
+\BIBentrySTDinterwordspacing
+
+\bibitem{ayci2023peakexplainableprivacyassistant}
+\BIBentryALTinterwordspacing
+G.~Ayci, A.~Özgür, M.~Şensoy, and P.~Yolum, ``Peak: Explainable privacy
+  assistant through automated knowledge extraction,'' 2023. [Online].
+  Available: \url{https://arxiv.org/abs/2301.02079}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Mohale2025}
+\BIBentryALTinterwordspacing
+V.~Z. Mohale and I.~C. Obagbuwa, ``A systematic review on the integration of
+  explainable artificial intelligence in intrusion detection systems to
+  enhancing transparency and interpretability in cybersecurity,''
+  \emph{Frontiers in Artificial Intelligence}, vol. Volume 8 - 2025, 2025.
+  [Online]. Available:
+  \url{https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2025.1526221}
+\BIBentrySTDinterwordspacing
+
+\bibitem{sanh2020}
+\BIBentryALTinterwordspacing
+V.~Sanh, L.~Debut, J.~Chaumond, and T.~Wolf, ``Distilbert, a distilled version
+  of bert: smaller, faster, cheaper and lighter,'' 2020. [Online]. Available:
+  \url{https://arxiv.org/abs/1910.01108}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Kaddoura2025}
+Kaddoura, ``Dataset for user sensitive data on social media,'' Mendeley Data,
+  2025.
+
+\end{thebibliography}

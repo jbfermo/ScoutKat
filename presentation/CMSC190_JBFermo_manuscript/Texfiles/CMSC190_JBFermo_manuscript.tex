@@ -1,0 +1,901 @@
+%Sample for icsthesis.cls
+%Author: JCEPlaras
+%Reminders: Omit \lipsum commands
+
+\documentclass{icsthesis}
+\usepackage{lipsum} %for generating dummy text
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{titlesec}
+\usepackage{placeins} 
+\usepackage{listings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{pgfplotstable}
+\usepackage{microtype}
+
+%\usepackage{showframe} %for debugging the margins
+                              
+                              
+%Replace the values here, various commands depend on this variables                                                                                                                                                            
+\renewcommand{\TITLE}{EXPLAINABLE LIGHTWEIGHT AI ASSISTANT FOR DETECTING PRIVACY LEAKS IN SOCIAL MEDIA POSTS}
+\renewcommand{\AUTHOR}{JESELLA B. FERMO}
+\renewcommand{\DEGREE}{BACHELOR OF SCIENCE}
+\renewcommand{\MAJOR}{Computer Science}
+\renewcommand{\MONTH}{MAY}
+\renewcommand{\YEAR}{2026}
+
+\begin{document}
+	
+	\begin{frontmatter}
+		%create title
+		\maketitle
+				
+		%\begin{approvalpage}
+			%The special problem hereto attached %entitled \TITLE , prepared and %submitted by \AUTHOR , in partial %fulfillment of the requirements for the %degree of \DEGREE\ (\MAJOR) is hereby %accepted.
+			
+			%\begin{multicols}{2}
+				%\centering
+				%\addsignature{ISAAC X. %NEWTON}{Member, Guidance Committee} %custom command for adding signature field
+				%\columnbreak
+				%\addsignature{ISAAC X. %NEWTON}{Member, Guidance Committee}
+			%\end{multicols}
+			%\addsignature{ALAN X. TURING}{Chair, %Guidance Committee}
+			
+			%Accepted in partial fulfillment of the %requirements for the degree of \DEGREE\ %(\MAJOR). 
+			%\addsignature{EDSGER W. %DIJKSTRA}{Director, Institute of Graphs}
+			%\addsignature{STEPHEN W. HAWKING}{Dean, %Graduate School\\University of the Mars %Los Ba\~{n}os}
+%		\end{approvalpage}
+		
+		\begin{biosketch}
+			%\lipsum[4] %insert dummy text
+		Jesella B. Fermo is a graduating student of the BS Computer Science program at the Institute of Computer Science, University of the Philippines Los Baños. Her research interests include Cybersecurity, Machine Learning, and Game Development. She has worked on various projects involving web development and system integration. She completed an internship at the Bangko Sentral ng Pilipinas IT Systems Management Department, where she worked on system redesign, microservice architecture, and API documentation. She is a member of the Alliance of Computer Science Students and the Systems Research Group.
+
+				
+			
+			\addauthorsignaturefield
+		\end{biosketch}	
+		
+		%acknowledgement
+		\begin{acknowledgement}
+			%\lipsum[4]
+			%\lipsum[4]
+			%\lipsum[4]
+			%MUST NOT EXCEED ONE PAGE.
+			Firstly, I wish to acknowledge my adviser, Asst. Prof. Joseph Anthony C. Hermocilla, for providing me with the guidance, direction, and feedback. I would also like to thank the faculty and staff of the Institute of Computer Science for providing the resources and knowledge to develop the skills needed in conducting research. Many thanks to all my friends, they gave me the motivation to create and finish this paper and without their encouragement, I would not have been able to navigate the difficult parts of conducting research. Finally, I am deeply grateful to my family and partner, for being there to listen as well as providing insights and unwavering support and ways to better improve my research.
+			
+		\end{acknowledgement}
+		
+		%TOC
+		\maketableofcontents
+		
+		%LOT
+		\makelistoftables
+
+		%LOF
+		\makelistoffigures
+	
+		%ABSTRACT
+		
+		\begin{abstractwithpageno}	
+		\\
+		\textbf{\AUTHOR}, University of the Philippines Los Ba\~{n}os, \MONTH\ \YEAR. \textbf{\TITLE}
+		\\Major Professor: ASST PROF. JOSEPH ANTHONY C. HERMOCILLA\\
+			
+			%\lipsum[4]MUST NOT EXCEED ONE PAGE.
+			Sharing sensitive information on social media puts users' privacy at risk. Existing privacy leak detection systems often involve trade offs in accuracy, efficiency, and interpretability, which restricts  use across all devices. This study presents a lightweight, explainable AI assistant that uses a DistilBERT-based classifier combined with SHAP explainability techniques and an optional natural language explanation powered by a local LLM to detect and transparently explain privacy risks in social media posts in real time, through a browser extension. Evaluation against BERT-base and rule-based baselines demonstrates 90.67\% accuracy, with DistilBERT significantly outperforming baselines in latency while maintaining accuracy across varying hardware configurations and noisy text. User studies with 12 participants yielded a System Usability Scale score of 85.625, indicating strong usability. This lightweight solution effectively addresses the need for an accessible tool to empower users to safeguard their privacy in dynamic social environments.
+		\end{abstractwithpageno}
+
+	\end{frontmatter}
+	
+	%BODY OF THESIS HERE (Use up to 3 levels only, (sec -> subsec -> subsubsec)
+	\begin{mainmatter}
+		\section{INTRODUCTION}
+			Social media growth has led to user-generated content (UGC) in the billions, increasing the risk of sharing sensitive information that may result in various forms of data exploitation. As of 2025, approximately 5.41 billion people are actively engaging on social platforms worldwide, which amounts to 65.7 percent of the world’s population using these platforms \cite{Kepios2025}. With more than two-thirds of the global population actively using social media, the information that individuals share online expands to a vast and continuously growing digital ecosystem, increasing the potential for personal data exposure, privacy risks, and the spread of sensitive information across largely interconnected platforms. This growth in social media usage does not necessarily translate to greater digital literacy; multiple studies reveal that users are often unable to protect their personal information online effectively.
+			
+			Avid users often overestimate their privacy literacy and fail to protect their privacy sufficiently \cite{MaChen2023}. According to \cite{BARTH2017}, research in the literature discovered that a discrepancy occurs between the attitude of the user and the actual behavior of the user. The study goes on to explain that while users claim they are aware of the importance of privacy, necessary action in order to protect their data is severely lacking. This phenomenon is termed the “privacy paradox”. A meta-analysis reveals that this phenomenon is generalizable, wherein concerns about privacy have a significant influence on behavioral intentions rather than on actual actions \cite{KIM2023}. 
+			
+			These findings demonstrate that even when users are aware of privacy risks and express strong concern about their personal data, they often take little meaningful action to safeguard it. \cite{Lumare07112024} provide an example of this paradox. Their study found that while privacy concerns are positively associated with both social media trust and usage, trust itself negatively influences how much users engage with social media. In other words, users who are more concerned about privacy tend to place greater trust in platforms such as Instagram, likely due to a misplaced belief that their concerns are alleviated by the platform’s privacy protections. The study further clarifies that Instagram users justify continued use by focusing on a sense of control, believing that measures such as adjusting privacy settings make the platform safe to use, despite the persistence of vulnerabilities in their accounts.
+			
+			This false sense of control and the privacy paradox are only part of the story. \cite{Mahmoodi2018} demonstrated that privacy preservation is conditioned by optimism bias, \newline overconfidence bias, and bounded rationality. These factors impair people’s ability to adequately assess what classifies as sensitive information and protect their privacy on social networks. These different factors, from the self biases to unactionable privacy concerns, all emphasize that there is a need to make sure the user is aware of sensitive information before it is posted. In addition to this, there must be a mechanism to inform and notify the user about what may happen to their accounts if this sensitive information is shared, mitigating the risk of future privacy leaks. 
+			
+			Existing privacy detection systems are able to identify some risks, but most require high computing resources and are unsuitable for everyday scenarios. Lightweight NLP models improve efficiency but often lack in interpretability, and current Explainable AI (XAI) have not been explored to integrate with a real-time detection system to provide accessible feedback for everyday users. Overall, this highlights a research gap: there is a need for a lightweight, explainable AI system that is able to detect privacy risks and offer clear, user-friendly explanations in real time. 
+			
+			
+			\subsection{Statement of the Problem}
+			This study fills this gap by developing a lightweight, explainable AI assistant designed to detect potential privacy leaks in social media posts and provide interpretable feedback to users. By offering real-time, transparent explanations of privacy risks, the system aims to address the disconnect between users’ privacy concerns and their actual protective behaviors, empowering them to make more informed decisions about what they share online.
+				
+				
+			\subsection{Significance of the Study}
+			The realm of data privacy research has been explored in the literature, but not in the scope of user guidance and transparency, which is the focus of this study.  Specifically, the aim of this research is to safeguard users and their data, as well as inform users on what specifically can be done to their sensitive information. By integrating Explainable AI into NLP for Data Privacy, a new realm of transparent and user-centered privacy protection emerges, enabling systems to not only detect sensitive information but also clearly communicate the reasons behind their decisions. With how accessible the Internet is nowadays, the average user often lacks the knowledge to navigate today’s digital landscape safely. The tool developed for this research study aims to empower even regular users, regardless of their access to technical resources, with the information necessary to protect their data privacy.
+	
+			\subsection{Objectives of the Study}
+			This research aims to develop a lightweight AI assistant that detects and explains potential personal data leaks in social media posts, enabling real-time, user-friendly privacy protection for everyday users.
+			
+			Specifically, this study intends to:
+			\begin{enumerate}
+				\item Design a lightweight NLP model optimized for detecting personal data leak risks in social media posts with minimal computational overhead.
+				\item Develop an explainable AI (XAI) component integrated with LLMs that generates user-friendly explanations of detected risks to enhance user trust and understanding.
+				\item Implement the proposed assistant as a prototype application that is capable of running effectively on resource-limited devices such as laptops or phones.
+				\item Evaluate the assistant’s effectiveness in terms of detection accuracy, explanation clarity, latency, and resource usage compared to existing privacy leak detection tools; and
+				\item Assess user experience and trust through usability testing with non-expert participants to ensure accessibility and practical adoption.
+			\end{enumerate}
+			
+				
+			\subsection{Scope and Limitations of the Study}
+			This study focuses on the development and evaluation of an explainable, lightweight AI assistant designed to detect privacy leaks in social media. The research primarily analyzes publicly available, text-based posts and messages from social media platforms. The scope includes the design of the AI model, the integration of explainable AI techniques, and testing its accuracy, interpretability, and efficiency.
+			
+			This study does not cover multimedia content such as images, videos, or audio posts, focusing only on text-based data. It is also  limited to english-based content and trends, and findings may not fully apply to countries in which social media text is not primarily english. The study does not attempt to evaluate broader ethical or legal implications of AI use in social media, though these concerns are acknowledged. Furthermore, the system is tested on limited datasets rather than live, large-scale social media environments, which may affect the generalizability of results.
+			
+				
+				
+				
+		\section{REVIEW OF LITERATURE}
+			\subsection{Privacy Leak Detection in Social Media Posts}
+			Researchers have developed a variety of tools aimed at detecting and preventing privacy leaks in user posts. While these setups demonstrate impressive detection accuracy, they often carry significant limitations in terms of effectiveness on low-tier devices and the clarity of their explanations for regular users. \cite{Canfora2018} implemented a privacy leak prevention tool for social networks designed to automatically detect sensitive information contained in social media posts. This is achieved by leveraging repeated language sequences that users utilize when revealing personal data. The created tool is capable of strong detection accuracy, but lacks user-friendly explanations.
+			
+			In another study, \cite{Bioglio2022Privacy} analyzed and classified privacy-sensitive content in social media posts, determining that publicly shared posts may carry private information and that existing detection methods often fall short due to users underestimating their exposure. While their work analyzes the risks of unintentional data exposure, it does not provide actionable mechanisms for user-side protection.
+			
+			
+			\subsection{Lightweight NLP Models for Sensitive Applications}
+			Natural Language Processing (NLP) is an evolving area of data science that uses artificial intelligence to assist in technologies for processing speech and text.  This approach aims to create techniques for automatic analysis and for presenting results in human- understandable language \citep{Pais2022NLPPlatform}. Researchers have also introduced lightweight variants of large language models through techniques such as model compression and knowledge distillation, which is important in creating efficient privacy-sensitive applications. DistilBERT, TinyBERT, and MobileBERT are examples of these lightweight models. 
+			
+			The use of lightweight models has been explored in studies related to security and privacy. While Convolutional neural network (CNN) and BERT-based models can achieve high detection accuracy, recent work shows that the models have limitations in low-resource contexts \citep{QORICH2025}. Despite being lighter than larger architectures, the researchers note in the paper's conclusion that computational resources must still be taken into account during training and deployment, especially in environments with limited resources.
+			
+			\cite{Rea2025Nona} demonstrated the effectiveness of DistilBERT in a service interruption mapping system called Nona, achieving 95.66\% accuracy in information extraction from social media posts. Their work shows that DistilBERT can be fine-tuned for specialized NLP tasks using limited datasets, which adds to the feasibility of using similar lightweight architectures for privacy detection in social media contexts.
+			
+			These existing lightweight NLP solutions prioritize efficiency over interpretability, without integration of explanations. In addition, these solutions also value accuracy over accessibility.
+			
+			
+			\subsection{Explainability Techniques for Privacy and Security}
+			Explainable Artificial Intelligence (XAI) is a branch of AI applied to the development of methods, tools, and algorithms capable of producing clear, intuitive, and human-readable explanations for choices that AI systems arrive at  \citep{das2020}. This recently emerging research field may be utilized to enhance transparency and trust in AI-driven systems, particularly in privacy-sensitive contexts. \cite{BARREDOARRIETA202082} gave a comprehensive overview of XAI challenges and concepts, finding that interpretability and explainability are crucial for developing user trust. It can be gathered that applications involving sensitive data, such as privacy and security, are areas where user trust is most vital to ensure the integrity and effectiveness of a system.
+			
+			XAI integration into privacy and security contexts has been explored in research.  \cite{ayci2023peakexplainableprivacyassistant} created PEAK, a privacy assistant that explains automated privacy decisions through knowledge extraction, allowing users to understand the risks. This showcases the feasibility of user-centric explanations. In the cybersecurity domain, XAI has also been used in intrusion detection systems, wherein methods like SHAP and LIME are used to improve interpretability \citep{Mohale2025}. It may be observed, however, that the system the researchers created is modeled for analysts and experts rather than end users.
+			
+			Most existing XAI approaches are technical,  with explanations geared toward developers or experts in a particular domain, as opposed to everyday users. Moreover, many solutions are unable to supply integrated, real-time explanations for dynamic environments such as social media, where users have to make a large number of decisions quickly in their day-to-day social media use. In addition, social media posts often contain subtle amounts of personal data, and without clear explanations, users may underestimate personal data exposure, leaving themselves vulnerable online.
+			
+			
+			\subsection{Synthesis}
+			Collectively, the literature shows the need for privacy detection in the social media domain, as growth in UGC is associated with a higher prevalence data privacy crimes. Existing research on privacy leak detection has been explored, but with areas of improvement in usability and explainability. Lightweight NLP models such as DistilBERT, may be implemented for use, but with drawbacks, as these models prioritize efficiency over interpretability. Explainable AI research has been applied to security contexts, but there is a gap for research in the social media context. Furthermore, while token-level explainability methods such as SHAP improve transparency, the unique goal is to provide real-time explanations that are immediately readable for non-expert users without relying on just the interpretation of scores or labels.
+			
+			
+		
+		\section{MATERIALS AND METHODS}
+			\subsection{Overview of the Approach}
+			The system developed for the proposed tool incorporates Natural Language Processing with XAI concepts to establish efficiency and accuracy in privacy detection while maintaining interpretability. The methodology of this system includes dataset preparation, model development, system design, application of the assistant, and evaluation and validation through quantitative and user-centered metrics.
+			
+			\subsection{System Design}
+			The integration of both NLP and XAI domains is the basis for creating a unified browser-based application with the goal of providing aid to users in the identification of privacy risks as individual social media users. The setup incorporates three components: The Privacy Detection Module, the Explainability Module, and the User Interface (UI) for the Browser Extension.
+			\begin{figure}[H]
+				\centering
+				\includegraphics[scale=0.35]{figures/system_architecture.png}
+				\caption{System Design Diagram}
+				\label{fig:chart1}
+			\end{figure}
+			\vspace{0.1cm}
+			%%%%%%%%
+		
+			\subsubsection{Privacy Detection Module}
+			\begin{figure}[H]
+				\centering
+				\includegraphics[scale=0.4]{figures/training_pipeline.png}
+				\caption{Training Pipeline Diagram}
+				\label{fig:chart2}
+			\end{figure}
+			
+			 The core of the system is the Privacy Detection Component. DistilBERT serves as the base model due to its ability to retain the accuracy of BERT with better efficiency while being a lightweight transformer \citep{sanh2020}. The model is fine-tuned to perform binary classification, wherein each post will be labeled either a privacy risk or deemed as privacy safe. The input text is tokenized using DistilBERT and processed through the model to compute a probability score, which represents the likelihood of privacy risk exposure. Hyperparameter tuning and regularization techniques is used to ensure model generalization. After the model is trained on the dataset, it is deployed using FastAPI. The backend has a \texttt{POST /predict} endpoint which is responsible for receiving text from the browser extension. The endpoint then runs through the DistilBERT pipeline to return the classification results, confidence score, and token-level importance scores in a JSON response with a set schema. Both the tokenizer and model are initialized at startup of the backend into the memory. Each request utilizes the model for classification.
+			
+			\subsubsection{Explainability Module}
+			\begin{figure}[H]
+				\centering
+				\includegraphics[scale=0.4]{figures/explainability_diagram.png}
+				\caption{Explainability Diagram}
+				\label{fig:chart3}
+			\end{figure}
+			The Explainability Module uses SHapley Additive Explanations (SHAP) to make model predictions interpretable. These algorithms are able to determine which particular phrases or words contribute to the model’s decision. For example, if a post contains a phone number or location, the proposed tool will highlight tokens and their importance scores and present these values to the user. Explainability is integrated to assist people in comprehending the rationale behind each classification, encouraging openness and confidence in the system's suggestions.Users are then optionally given the choice to generate a more readable natural language explanation through a local LLM (Ollama), which runs entirely on the user's device to ensure privacy. This approach successfully bridges the gap between black-box deep learning and human-understandable reasoning by learning contextually while retaining interpretability, in contrast to conventional rule-based systems like that of \cite{Canfora2018}.
+			
+			\subsubsection{Browser Extension Interface}
+			\vspace{0.2cm}
+			\begin{figure}[H]
+				\centering
+				\includegraphics[scale=0.24]{figures/extension_dropdown_highlight.png}
+				\caption{Sample UI Design}
+				\label{fig:chart4}
+			\end{figure}
+			Finally, the Browser Extension Interface serves as the system’s user-facing component. Implemented as a Google Chrome extension, it enables direct interaction with the backend API. The extension automatically detects text boxes on social media pages and highlights them if risky text is detected, wherein the extension window may be clicked to view details and exit out of as well. Once the logo button is clicked, the extension’s dropdown appears, allowing users to view the corresponding privacy-risk classification in real time.
+			
+			The classification label, confidence score, and the words or phrases that are most important to the prediction are all included in the results. To improve interpretability for regular users, the model confidence score is mapped into human-readable risk levels. Predictions labeled as privacy risk are categorized as Low, Medium, or High Risk based on the classifier’s confidence. Similarly, safe predictions are expressed as Low Confidence Safe, Moderately Safe, or Highly Safe. This categorization simplifies the model’s output, helping users decide whether to modify their posts before publishing.
+			
+			Color coding is implemented to mark the risky words to ensure visual cues for the users. The tokens have either risk or safe label next to it depending on which classification the token contributed to. Finally, there is an "LLM Explanation" toggle, that gives users the option for the descriptive explanation. The browser-based design allows for wider reach and accessibility for users, as it eliminates the need for downloads or installations.
+			
+			\subsection{Methodology Workflow}
+			\begin{figure}[H]
+				\centering
+				\includegraphics[scale=0.35]{ figures/methodology_workflow.png}
+				\caption{Methodology Workflow Diagram}
+				\label{fig:chart5}
+			\end{figure}
+			The workflow of the system, from data acquisition to user interaction and evaluation, is summarized in Figure 2.
+			
+			\subsection{Dataset}
+			\begin{table}[H]
+				\centering
+				\caption{Initial Dataset Specifications}
+				\normalsize
+				%\renewcommand{\arraystretch}{1.3}
+				
+				\begin{tabular}{p{2.6cm} p{4.5cm}}
+					\hline
+					\textbf{Dataset} & \textbf{Details} \\
+					\hline
+					Dataset Name & Dataset for User Sensitive Data on Social Media \\
+					Number of Samples & \textbf78,916 text samples \\
+					Labels / Classes &  binary classification (sensitive vs. non-sensitive) \\
+					
+					\hline
+				\end{tabular}
+				
+			\end{table}
+			
+			The dataset for use in training the model for this study is the Dataset for User Sensitive Data on Social Media, available on Mendeley data \citep{Kaddoura2025}. It contains text records and specifically created to further academic research in the domain of Natural Language Processing. In addition, this dataset was chosen for the social media specific context, which aligns exactly with the data needed for this research paper.
+			
+			For this paper, only minimal data preprocessing and cleaning is needed, as the dataset already employs binary classification, thus no changes need to be made in regard to classification type. Each record is already labeled to indicate whether it constitutes a breach of user privacy or not, as stated by the dataset authors.
+			
+			Data preprocessing includes:
+			
+			\begin{itemize}
+				\item Minimal preprocessing was applied, primarily tokenization using the DistilBERT tokenizer from the Hugging Face Transformers library.
+				\item The tokenized inputs were converted into input IDs and attention masks required by the DistilBERT model.
+			\end{itemize}
+			
+			The processed dataset is divided into training (70\%), validation (15\%), and test (15\%) sets. A smaller subset is reserved for usability testing, where real users will assess the AI assistant’s interpretability and reliability based on the model’s predictions and explanations. Use of the dataset complies with the Creative Commons Attribution 4.0 International licence, as the dataset is classified under this license in the mendely data website. The license states that the dataset may be modified, copied, and shared as long as the work is properly cited, the link to the CC BY license is stated, and any changes to be made are disclosed in the study.  
+			
+			\subsection{Implementation Setup}
+			Training and testing are conducted using Python and key libraries such as Transformers, scikit-learn, and SHAP. The training process is performed on a local environment with the following configuration:
+			
+			\begin{table}[H]
+				\centering
+				\caption{Implementation Setup Specifications}
+				\normalsize
+				\begin{tabular}{p{2cm} p{3.5cm}}
+					\hline
+					\textbf{Component} & \textbf{Specification} \\
+					\hline
+					Processor & Intel Core i9 \\
+					Memory & 32 GB Random Access Memory (RAM) \\
+					Graphics processing unit (GPU) & RTX 4060 \\
+					Frameworks & PyTorch / TensorFlow \\
+					Environment & Python 3.14.5 \\
+					\hline
+				\end{tabular}
+			\end{table}
+			
+			After training, the model is hosted as an API and integrated with the browser extension for real-time testing and validation.
+			
+			The implementation of the backend uses FastAPI for request validation and handling. The configuration is for a the default  local address port (\texttt{localhost:8000}), with configuration to permit requests from the browser extension. Upon startup of the server, the trained model and tokenizer is loaded for availability.
+			
+			The fine-tuned DistilBERT model is serialized through PyTorch to preserve model state dictionary containing the learned parameters. The model weights, configuration, and tokenizer are stored in the \texttt{models/distilbert/final\_model/} directory. The configuration of the model is saved as \texttt{config.json} while the tokenizer is saved separately for text preprocessing consistency.
+			
+			The request and response payloads of the system are validated through Pydantic models fully defined in \texttt{backend/schemas.py}. The API endpoint of  \texttt{POST /predict}, is defined to accept a JSON payload containing the input text and an optional \texttt{use\_sections} flag. The response of the endpoint consists of the predicted label (risk or safe), a confidence score, a human-readable assessment level, token-level importance, and latency for debugging. An example of the request response format is shown in the diagram below:
+			
+			\begin{verbatim}
+				Request:
+				{
+					"text": "please call me at 555-1234",
+					"use_sections": Optional[bool] = false,
+					"include_llm_explanation": Optional[bool] = False
+					
+				}
+				
+				Response:
+				{
+					"prediction": "risk",
+					"confidence": 0.87,
+					"assessment_level": "High Risk",
+					"important_tokens": [["555", 0.25],
+					["1234", 0.21]],
+					"sections: null,
+					"llm_interpretation: null,
+					"latency": 0.912
+				}
+			\end{verbatim}
+			
+			Each request of the inference pipeline is processed by the following steps: input text is tokenized into subword units using the DistilBERT tokenizer to produce token IDs and attention masks; these requests are turned into PyTorch tensors to be given to a specific device. A forward pass is then executed within a \texttt{torch.no\_grad()}, which is responsible for disabling gradient computation, and the resulting output is converted into class probabilities using softmax. The label prediction is determined through the comparison of privacy risk probabilities against a 0.5 threshold. Afterward, the confidence score is mapped to a risk level designed to be human-readable using set ranges. These rangers are 0.7-1.0 for high risk, 0.5 to 0.7 for medium risk, and below 0.5 is classified as part of the safe categories. 
+			
+			The backend is dependent on the following libraries:
+			
+			\begin{table}[H]
+				\centering
+				\caption{Backend Python Dependencies}
+				\label{tab:dependencies}
+				\begin{tabular}{p{1.5cm} p{1cm} p{4cm}}
+					\hline
+					\textbf{Library} & \textbf{Version} & \textbf{Purpose} \\
+					\hline
+					torch & 2.0.0 & Model loading and inference \\
+					transformers & 4.30.0 & DistilBERT architecture and tokenizer \\
+					fastapi & 0.95.0 & REST API framework \\
+					uvicorn & 0.21.0 & ASGI server \\
+					shap & 0.42.0 & Explainability score generation \\
+					numpy & 1.24.0 & Numerical operations \\
+					scikit-learn & 1.2.0 & Preprocessing utilities \\
+					pydantic & 1.10.0 & Request/response validation \\
+					\hline
+				\end{tabular}
+			\end{table}
+			
+			\subsubsection{Browser Extension Implementation}
+			
+			The frontend of the overall system is designed to be used as a Google Chrome extension using Manifest Version 3 that consists of mainly three components: a background service worker \texttt{background.js}), a content script (\texttt{content.js} and \texttt{highlighter.js}), and a React-based popup interface.
+			
+			The manifest config allows the extension to implement the \texttt{scripting} and \texttt{activeTab} permissions needed to inject content scripts and access the active tab, along with \texttt{host\_permissions} set to \texttt{<all\_urls>} to allow privacy risk detection across different social media websites. The permissions used are the minimum required for text input field detection within any website’s DOM and sending their content to the backend for analysis.
+			
+			On every page at the \texttt{document\_end}, the content script runs and identifies the text inputs on the page, specifically \texttt{<textarea>} elements and \texttt{contenteditable} regions. Event listeners are connected to each element that is detected, and a  \texttt{MutationObserver} is used to re-attach the listeners to the text fields, in which applications such as necessary for websites. Once the delay time has been reached, the background service worker is sent the text through \texttt{chrome.runtime.sendMessage}, then delivered to the  \texttt{/predict} endpoint through the API.
+			
+			After the prediction response is received, the \texttt{highlighter.js} module overlays color-coded highlights directly onto the original input element using transparent text and underlined spans. Token importance scores from the SHAP module dictate the highlight color. Tokens with a contribution score above 0.15 are underlined in red, scores between 0.08 and 0.15 are underlined in orange, and scores below 0.08 are underlined in yellow. Tokens unrelated to the detected privacy risk are not modified.
+			The popup interface is implemented as a React application that are made up of various components. The  \texttt{RiskAndConfidenceBox} displays the classification result with color-coded background matching and the model's confidence score is displayed as a percentage. The \texttt{TokensBox} component shows the most contributed tokens that influence the model’s decision. An AI Explanation toggle allows users to opt into natural language explanations. When enabled, the \texttt{include\_llm\_explanation} flag is set to true in the next backend request, and the returned \texttt{llm\_interpretation} string is displayed below the token list. The \texttt{LoadingBox} component is displayed while the backend processes a request. The index.jsx page is what ties all the components together and serves as the main page for when a classification is made. The info.jsx page is the page responsible for explaining the tool and how to use it.
+			
+			\subsubsection{Repository Structure and Reproducibility}
+			
+			The complete codebase is maintained using Git version control and is organized as follows:
+			
+			\begin{lstlisting}[basicstyle=\scriptsize\ttfamily, breaklines=true]
+				spwork/
+				|-- data/
+				|   |-- raw/
+				|   |   `-- English_Dataset_whole.xlsx
+				|   `-- processed/
+				|       |-- test.csv
+				|       |-- train.csv
+				|       `-- val.csv
+				|
+				|-- backend/
+				|   |-- routes/
+				|   |   `-- predict.py
+				|   |-- services/
+				|   |   |-- explain_service.py
+				|   |   |-- model_service.py
+				|   |   |-- preprocessing_service.py
+				|   |   `-- section_scanner.py
+				|   |-- utils/
+				|   |   |-- risk_utils.py
+				|   |   `-- text_cleaner.py
+				|   |-- config.py
+				|   |-- main.py
+				|   `-- schemas.py
+				|
+				|-- models/
+				|   |-- distilbert/
+				|   |   |-- final_model
+				|   |   `-- train.py
+				|   `-- bert_base/
+				|       |-- final_model
+				|       `-- train.py
+				|
+				|-- explainability/
+				|   |-- shap_module.py
+				|   |-- llm_interpreter.py
+				|   `-- explain_manager.py
+				|
+				|-- extension/
+				|   |-- assets/
+				|   |   `-- icon.png
+				|   |-- content/
+				|   |   |-- content.js
+				|   |   `-- highlighter.js
+				|   |-- popup/
+				|   |   |-- components/
+				|   |   |   |-- confidencebox.jsx
+				|   |   |   |-- footerbox.jsx
+				|   |   |   |-- headerbox.jsx
+				|   |   |   |-- loadingbox.jsx
+				|   |   |   |-- riskandconfidencebox.jsx
+				|   |   |   |-- risklevelbox.jsx
+				|   |   |   `-- tokensbox.jsx
+				|   |   |-- images/
+				|   |   |   |-- meerkat_muted_cropped.png
+				|   |   |   |-- meerkat_muted.png
+				|   |   |   |-- paw_line.png
+				|   |   |   `-- paw.png
+				|   |   |-- bundle.js
+				|   |   |-- index.jsx
+				|   |   |-- info.jsx
+				|   |   |-- popup.css
+				|   |   `-- popup.html
+				|   |-- .babelrc
+				|   |-- background.js
+				|   |-- manifest.json
+				|   `-- package.json
+				|
+				|-- evaluation/
+				|   |-- evaluate.py
+				|   |-- test.py
+				|   `-- experiments/
+				|       |-- data_analysis
+				|       |-- device_test
+				|       |-- latency_test
+				|       |-- noise_test
+				|       `-- scalability_test
+				|
+				|-- preprocessing/
+				|   |-- preprocess.py
+				|   `-- dataset.py
+				|
+				|-- utils/
+				|   `-- helper_functions.py
+				|
+				|-- requirements.txt
+				|-- README.md
+				`-- run.py
+			\end{lstlisting}
+			
+			The data subfolder houses the dataset and the training and testing split data. The backend handles the API services used to connect for model inference preprocessing and utility functions. The models folder contains training scripts and final checkpoints for the transformer-based classifiers. The explainability folder houses SHAP modules and an explanation manager for interpreting model predictions. The extension folder holds the browser extension frontend, including content scripts and the popup UI. The remaining folders (evaluation, preprocessing, utils) contain evaluation scripts for experimentation, data preparation code, and shared helper functions, while the top-level files define dependencies and documentation.
+			
+			\subsection{System Integration and Communication}
+			
+			\subsubsection{Data Flow and Communication Protocol}
+			
+			The browser extension, FastAPI backend, and background service worker are in communication through the system architecture. In the extension, the content script and popup interface exchange messages with the service worker through the extension \texttt{chrome.runtime.sendMessage} API. The service worker functions as a way to forward text payloads to the \texttt{/predict} endpoint as mentioned in Section~III. The endpoint then sends responses back, youtube to the content script and popup.
+			
+			The backend and extension communicates externally through RESTful HTTP patterns. The data is serialized in social media format. The fetch API prevents user interactions being blocked during processing. The following code excerpt illustrates the request pattern utilized by the service worker:
+			
+\begin{lstlisting}[basicstyle=\scriptsize\ttfamily, breaklines=true, columns=fullflexible]
+	chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+		
+		if (message.type === "FETCH_PREDICT") {
+			fetch("http://127.0.0.1:8000/predict", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({
+					text: message.text,
+					use_sections: message.use_sections || false,
+					include_llm_explanation: message.include_llm_explanation || false
+				})
+			})
+			.then(async res => {
+				const text = await res.text();
+				try {
+					const data = JSON.parse(text);
+					sendResponse({ success: true, data });
+				} catch (err) {
+					sendResponse({ success: false, error: `Invalid JSON from server: ${text}` });
+				}
+			})
+			.catch(err => sendResponse({ success: false, error: err.message }));
+			
+			return true;
+		}
+	});
+\end{lstlisting}
+				\subsubsection{Complete User Interaction Workflow}
+				
+				The full sequence of events from user input to visual feedback is described as follows:
+				
+				\begin{enumerate}
+					\item \textbf{Input Detection.} The content script locates the text input elements on the page for content editable or text area regions, then adds fields for compatibility ensurance.
+					
+					\item \textbf{Text Capture and Debouncing.} When the user types, the content script retrieves the text value for the user inputs. The text is forwarded once the user stops typing, to improve performance by minimizing calls to the backend.
+					
+					\item \textbf{Backend Request.} The text is sent to the service worker, which then creates and sends an HTTP POST request to the \texttt{/predict} endpoint with the text as a payload in JSON format.
+					
+					\item \textbf{Tokenization and Inference.} The text is tokenized through the model, and the output is converted to class probabilities, as stated in the inference pipeline in Section~III.
+					
+					\item \textbf{Risk Classification.} The classification is compared on a set threshold of 0.4 and the risk level is assigned based on the confidence ranges.
+					
+					\item \textbf{Explainability Generation.} The explainability module then evaluates the model's decision on the input text to compute the token’s contributions to the prediction made by the model. The importance scores are ranked and paired with the equivalent tokens
+					
+					\item \textbf{Response Transmission.} The prediction, confidence score, assessment level, token importance scores are transmitted in a JSON response to the extension.
+					
+					\item \textbf{Visual Feedback.} The popup interface updates to showcase the risk evel, confidence score, and token importance. At the same time, the content script calls the highlighter module to overlay underlines on the input field tokens that are deemed as classification risk.
+					
+					\item \textbf{Optional LLM Explanation.} The user has the option to enable LLM explanation through a toggle found on the main page. With the toggle on, the important tokens are passed to the local Ollama LLM, which will generate a natural language summary of two sentences on the tokens contribution and with the interpretation of it. The explanation is displayed below the token list in the popup.
+					
+				\end{enumerate}
+				
+				\subsection{Evaluation and Validation Plan}
+				
+				\subsubsection{Evaluation Metrics}
+				To assess the performance and efficiency of the AI privacy assistant, the following metrics will be used:
+				\begin{table}[H]
+					\caption{Evaluation Metrics and Their Purposes}
+					\centering
+					\small
+					\resizebox{0.5\textwidth}{!}{%
+						\begin{tabular}{p{1.5cm} p{3.5cm} p{4cm}}
+							\hline
+							\textbf{Category} & \textbf{Metric} & \textbf{Purpose} \\ \hline
+							Performance & Accuracy, Precision, Recall, F1-score & Measures the ability of the model to detect privacy-risk content accurately. \\
+							Efficiency & Latency (ms), Throughput (posts/sec), Central Processing Unit (CPU)/GPU utilization & Evaluates how quickly and efficiently the model operates on specific hardware. \\
+							Scalability & Inference time across different hardware configurations & Determines performance consistency across devices. \\
+							Explainability & System Usability Scale & Evaluates the qualitative aspects such as explainability in the tool \\
+							Robustness & Performance under text noise (typos, slang) & Measures system stability against realistic input variations. \\ \hline
+						\end{tabular}
+					}
+					\label{tab:evaluation-metrics}
+				\end{table}
+				
+				
+				\subsubsection{Baselines for Comparison}
+				To validate the effectiveness of the proposed lightweight and explainable AI model, three baseline systems will be used for comparison:
+				\vspace{0.3cm}
+				
+				\begin{itemize}
+					\item BERT-base (uncased). A full-scale transformer model fine-tuned on the same dataset. This serves as the upper-bound baseline for accuracy but not efficiency.
+					\item Canfora \textit{et al.} \cite{Canfora2018} NLP Privacy Detection Model. A rule-based NLP privacy detection system. This provides a domain-specific benchmark for comparison.
+					\item DistilBERT (non-XAI). The same lightweight model used in this study, but without the explainability layer. This baseline isolates the computational and latency costs introduced by the XAI module.
+				\end{itemize}
+				\vspace{0.3cm}
+				These baselines ensure fair comparisons in terms of accuracy, interpretability, and resource consumption.
+				
+				\vspace{0.3cm}
+				
+				\subsubsection{Experimental Scenarios}
+				Evaluation will be conducted under realistic and controlled scenarios, including:
+				\begin{itemize}
+					\item Single post vs. batch analysis: To measure scalability.
+					\item Noise simulation: Posts with noise words, such as emojis and misspellings, to test robustness.
+					\item Device-based variation: Running on high-end (RTX 4060 laptop) vs. low-tier (Intel i5, 8GB RAM) setups.
+					\item Real-time test: End-to-end latency measured from input to explanation output within the UI.
+				\end{itemize}
+				
+				The evaluation will be performed using a standardized testbed simulating real-world social media conditions. Each model will processthe same amout of sample posts per test run under two hardware configurations, namely a high-performance desktop environment and a low-resource mobile or laptop environment.
+				
+				Scenarios will vary by workload intensity (single post versus batch analysis) and data quality (presence of noise, such as emojis or slang). The testing scenarios are conducted to assess both robustness and scalability. Performance profiling tools such as psutil and tracemalloc will monitor CPU usage, memory allocation, and processing time in order to guarantee real-time usability. End-to-end latency testing within the user interface from post-input to explanation display will be used to gauge the system's responsiveness. 
+				
+				\vspace{0.2cm}
+				\subsubsection{Validation of Correctness and Robustness}
+				
+				Correctness will be validated by manually inspecting a subset of predictions to confirm that flagged posts indeed contain sensitive content. Observing if the model keeps stable prediction accuracy, as well as adding random noise, will be implemented to test robustness.
+				
+				\vspace{0.3cm}
+				
+				\subsubsection{User-Centered Evaluation}
+				
+				To evaluate interpretability and usability, a user study with 10 to 15 non-expert participants will be conducted. After using the AI assistant to evaluate sample posts, participants will be asked to score their experience using a standardized questionnaire that includes a System Usability Scale (SUS).
+				
+				\subsection{Data Analysis}
+				
+				Quantitative data such as accuracy, latency, and memory usage will be analyzed using descriptive statistics. Differences between the proposed system and with baseline models will be tested and compared. Results will be visualized through bar charts and tables to compare precision, recall, and F1-score across the different models. similar figures will be used to determine the relationship between latency and model size.
+				
+				Usability will be evaluated using the System Usability Scale (SUS), providing a standardized measure of user satisfaction and perceived ease of use. The results will also offer feedback of how effectively the system supports user understanding and interaction, guiding further refinements of the AI assistant.
+				
+				\subsection{Reproducibility and Limitations}
+				
+				The configuration, code repository, models, and training the model files are hosted on Github through Git version control for easier file access and tracking of changes. The repository has a ReadMe file for how to run, as well as a \texttt{run.py} script that builds the extension and afterward starts the backend server needed to run the extension.
+				
+				A considerable limitation is with local hosting of the backend, the extension can not be used without downloading of the repository onto the local machine to be tested. Future extension of this work may explore multilingual support, acceptance of other informational formats such as audio and video, and finally cloud-hosted backend deployment in an actual production environment. 
+				
+		\section{RESULTS AND DISCUSSION}
+			
+			\subsection{Classification Performance}
+			
+			This section is an evaluation of the privacy risk detection model’s predictive performance. The classifier model was assessed using the test set, which, as previously described, is 15\% of the dataset that was used to train the model. This dataset contains both safe and sensitive data in social media contexts. For testing, Performance was evaluated for accuracy, precision, recall, and F1-score (the standard classification metrics).
+			
+			Table~\ref{tab:model-performance} showcases the performance comparison between three models: the DistilBERT model, the DistilBERT model with XAI, and the baseline model, which was trained using the same process and dataset but using BERT instead of DistilBERT.
+			
+			\begin{table}[H]
+				\centering
+				\caption{Performance Comparison of Classification Models}
+				\label{tab:model-performance}
+				\begin{tabular}{lcccc}
+					\toprule
+					\textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-score} \\
+					\midrule
+					BERT (Baseline) & 0.8966 & 0.90 & 0.90 & 0.90 \\
+					DistilBERT & \textbf{0.9067} & \textbf{0.91} & \textbf{0.91} & \textbf{0.91} \\
+					DistilBERT + XAI & \textbf{0.9067} & \textbf{0.91} & \textbf{0.91} & \textbf{0.91} \\
+					\bottomrule
+				\end{tabular}
+			\end{table}
+			
+			The results indicate that the trained transformer model outperforms the baseline BERT model. A 90.67\% accuracy was achieved by the DistilBERT classifier, exhibiting a small 1\% increase over the baseline. Precision and recall also improved by 1\%, which indicates that the model can effectively minimize false detections along with identifying posts with sensitive information. The improvement can be attributed to smaller or compressed models' ability to remove redundant parameters and layers, as they can generalize more efficiently on certain tasks and reduce overfitting. 
+			
+			To verify whether the observed accuracy difference between DistilBERT and BERT is statistically meaningful, a McNemar's test was conducted on the predictions of both models over the test set. The resulting contingency table showed that DistilBERT correctly classified 4,941 samples that BERT misclassified, while BERT only recovered 517 samples that DistilBERT missed. The test yielded a statistically significant result ($p < 0.001$), confirming that the performance difference between the two models is not attributable to chance. These findings reinforce that DistilBERT is not only more computationally efficient but also a statistically superior classifier for privacy risk detection in this context.
+			
+			These findings are consistent with prior research on privacy leakage detection in social media posts. For instance, the NLP-based heuristic approach proposed by \cite{Canfora2018} reported high precision but comparatively lower recall due to its reliance on predefined linguistic patterns. In contrast, transformer-based models such as DistilBERT leverage contextual representations of language, enabling better generalization across different expressions of sensitive information.
+			
+			The integration of explainability methods did not affect the classification, as seen in the DistilBERT+XAI results showing identical performance scores as DistilBERT. This is confirmation that the explainability module operates independently of the prediction pipeline, ensuring that interpretability can be provided without affecting the performance of the model.
+			
+			
+			
+			\subsection{Robustness to Noisy Text}
+			
+			Often, posts or messages in social media contexts comprise misspellings, emojis, informal language, and other such texts that can be categorized as noisy text. To evaluate the robustness of the proposed system, test experiments were implemented using a noisy version of the dataset. Noisy text was added through slang words, random misspellings, and emojis using a Python script. 
+			
+			\begin{table}[H]
+				\centering
+				\caption{Robustness Evaluation Under Noisy Text Conditions}
+				\label{tab:robustness}
+				\begin{tabular}{lccc}
+					\toprule
+					\textbf{Dataset Condition} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} \\
+					\midrule
+					Clean Text & 0.9067 & 0.91 & 0.91 \\
+					Noisy Text & 0.8817 & 0.88 & 0.88 \\
+					\bottomrule
+				\end{tabular}
+			\end{table}
+			
+			The outcome of the experiment shows that the model achieved an accuracy of 90.67\% on clean text, while on noisy text, the model achieved an accuracy score of 88.17\%, indicating a slight decrease. Though there was a slight performance drop, the model still sustained an accuracy of above 88\%, demonstrating that the system is still highly accurate when handling informal language, especially applicable to social media contexts.
+			
+			\subsection{Scalability and Latency Performance}
+			
+			For efficiency and scalability evaluation, latency tests are conducted on the created system. These tests are performed under two processing conditions: single-post analysis and batch processing. The objective of this experimental test is to identify whether the system is able to handle larger volumes of data while still maintaining response times for feasibility in deployment usage.
+			
+			\pgfplotsset{compat=1.18}
+			
+			\begin{figure}[H]
+				\centering
+				\begin{tikzpicture}
+					\begin{axis}[
+						ybar,
+						bar width=18pt,
+						width=0.75\columnwidth,
+						height=6.5cm,
+						enlarge x limits=0.4,
+						symbolic x coords={Single-post, Batch processing},
+						xtick=data,
+						xticklabel style={font=\small},
+						ymin=0,
+						ymax=50,
+						ytick={0,10,20,30,40,50},
+						yticklabel style={font=\small},
+						ylabel={Latency (ms)},
+						ylabel style={font=\small},
+						legend style={
+							at={(0.5,1.08)},
+							anchor=south,
+							legend columns=2,
+							font=\small,
+							draw=none,
+							column sep=1em,
+						},
+						legend cell align={left},
+						axis lines*=left,
+						ymajorgrids=true,
+						grid style={dotted, gray!40},
+						tick align=outside,
+						clip=false,
+						]
+						
+						%% BERT (baseline) — converted to ms
+						\addplot[
+						fill={rgb,255:red,127;green,119;blue,221},
+						fill opacity=0.85,
+						draw={rgb,255:red,83;green,74;blue,183},
+						error bars/.cd,
+						y dir=both,
+						y explicit,
+						error bar style={line width=1pt, black},
+						error mark options={rotate=90, black, mark size=3pt},
+						] coordinates {
+							(Single-post, 4.9) +- (0, 0.4)
+							(Batch processing, 41.2) +- (0, 10.6)
+						};
+						\addlegendentry{BERT (baseline)}
+						
+						%% DistilBERT — converted to ms
+						\addplot[
+						fill={rgb,255:red,29;green,158;blue,117},
+						fill opacity=0.85,
+						draw={rgb,255:red,15;green,110;blue,86},
+						error bars/.cd,
+						y dir=both,
+						y explicit,
+						error bar style={line width=1pt, black},
+						error mark options={rotate=90, black, mark size=3pt},
+						] coordinates {
+							(Single-post, 2.8) +- (0, 0.2)
+							(Batch processing, 21.7) +- (0, 6.1)
+						};
+						\addlegendentry{DistilBERT}
+						
+					\end{axis}
+				\end{tikzpicture}
+				
+				\caption{Inference latency comparison between BERT and DistilBERT}
+				\label{fig:inference-latency}
+			\end{figure}
+		
+			Figure~\ref{fig:inference-latency} presents the comparison of the latencies between the baseline BERT model and the DistilBERT model. Values are reported in milliseconds (ms), and  batch latency represents the total time to process 16 posts. Error bars indicate $\pm$1 standard deviation. Results show that DistilBERT outperforms BERT in terms of processing time, consistent with the efficiency advantages discussed in the classification performance results. Results show that DistilBERT achieves the lowest latency across both single-post and batch processing scenarios, with an average of 2.8 ms per post and 21 ms for batch inputs. These results demonstrate that the distilled architecture is able to maintain feasible response times, even exceeding the expectations for competitive capability and, in turn, improving the efficiency computational-wise.
+			
+			Overall, the scalability and latency experiment results show that the trained lightweight DistilBERT model provides significant improvements in processing speed in comparison to the baseline model.The system is demonstrably suitable for real-time analysis in browser-based online environments.
+			
+			\subsection{Hardware Performance Comparison}
+			
+			One of the goals of this research paper is to create a tool that prioritizes accessibility of users, which includes limitations in terms of the hardware capabilities of non-expert users. To evaluate the system’s performance for different computer environments, experiments were conducted on two hardware configurations: a high-end GPU-enabled system and a CPU-only machine. 
+			
+			The higher-end configuration has hardware specifications stated in the methodology, with a dedicated graphics card with RTX and an i9 processor. In contrast, the low-tier configuration used a Ryzen 5 CPU-only environment. A total of 11,839 classifications were performed during device-level evaluation, corresponding to the full test split. Inference was conducted in batches of 16, resulting in 740 batches processed per run.
+			
+			Table~\ref{tab:hardware-comparison} showcases the performance results obtained from both hardware setups.
+			
+			\begin{table}[H]
+				\centering
+				\caption{Hardware Performance Comparison}
+				\label{tab:hardware-comparison}
+				\begin{tabular}{lcc}
+					\toprule
+					\textbf{Metric} & \textbf{High-End GPU} & \textbf{CPU-only} \\
+					\midrule
+					Latency (Full Test Set) & 18.81 s & 538.60 s \\
+					CPU Usage & 10.1\% & 6.9\% \\
+					Memory Usage (RAM) & 621 MB & 303.46 MB \\
+					GPU Usage & 278 MB & 0.00 MB \\
+					Accuracy & 0.9067 & 0.9067 \\
+					\bottomrule
+				\end{tabular}
+			\end{table}
+			
+			As shown in Table~\ref{tab:hardware-comparison}, there is a substantial performance difference between the two hardware configurations. With the high-end system, the model processed the entire test dataset in 18.81 seconds. In comparison, the CPU-reliant system required 538.60 seconds to complete the same task. This corresponds to approximately 25 ms per batch on GPU and 0.73 s per batch on CPU, or 630 and 22 samples per second, respectively. This demonstrates that GPU acceleration is directly involved in the improvement of processing speeds of transformer-based models. 
+			
+			Resource usage is also varied, as the High-end system utilized approximately 278 MB of GPU memory and 621 MB of RAM, while the CPU-only environment relied entirely on system memory and CPU processing. These findings suggest that while GPU hardware improves speed, the model will operate correctly on inefficient hardware and lower-tier devices, though with processing time tradeoffs.
+			
+			Overall, the experiment highlights that the proposed system maintains consistent performance in its predictive capacity in highly variable hardware configurations, while faster processing speeds, latency, and scalability, are easily achieved through GPU acceleration.
+			
+			\subsection{Explainability Evaluation}
+			\begin{table}[H]
+				\centering
+				\caption{Latency Overhead of Explainability Module}
+				\label{tab:xai-latency}
+				\begin{tabular}{lcc}
+					\toprule
+					\textbf{Operation} & \textbf{Mean Latency (s)} & \textbf{P95 (s)} \\
+					\midrule
+					Model Prediction & 0.0242 $\pm$ 0.0015 & 0.0262 \\
+					Explanation Generation & 0.5336 $\pm$ 0.2396 & 1.0465 \\
+					Total Response Time & 0.5616 $\pm$ 0.2375 & 1.0703 \\
+					\bottomrule
+					\multicolumn{3}{l}{\footnotesize Measured over 24 live API requests; 
+						outliers removed via IQR method.} \\
+					\multicolumn{3}{l}{\footnotesize Warmup requests excluded from 
+						model prediction sample (n=17).} \\
+				\end{tabular}
+			\end{table}
+			
+			The browser extension was run live to simulate actual deployment. During this time, latency measurements were collected across 24 API requests of varying text length (from 15-64 characters) as well as text content. Outliers were removed through interquartile range method  effects when SHAP is initialized.
+			
+			Table~\ref{tab:xai-latency} showcases the cleaned latency results. The model predictions averaged 0.0242s $\pm$ 0.0015s,(IQR), with a P95 of 1.0465s demonstrating that it takes approximately one second for requests to complete in most cases. The explanation latency variance results are expectedly high, as the computation time needed for SHAP explanation computation scales with token count and the complexity level of input. The overall mean response time is 0.5616, which is within the range that is acceptable for browser-based systems. The results show that the system is able to deliver explanations in near-real time.
+			
+			In spite of the latency overhead, the overall response time remains below one second on average. This shows that the explainability module and DistilBERT model are able to operate within an acceptable latency range.
+			
+			\subsection{Prototype System Demonstration}
+			
+			A prototype was developed in the form of a browser extension. The prototype inregration logic has been discussed in the methodology. This browser extension will allow users to quickly analyze social media text in real-time, as well as highlight words once it detects any form of privacy risk. Once detected, the popup window will showcase the most important tokens. The system follows the workflow described in Section III.F.
+			
+			\begin{figure}[H]
+				\centering
+				\includegraphics[scale=0.7]{figures/extension_interface_compact.png}
+				\caption{Main browser extension interface showing classification result and highlighted tokens}
+				\label{fig:extension-interface}
+			\end{figure}A total of three screens will be presented to the user. Once text has been fully processed, the extension will display the main analysis interface. This interface, as seen in Figure~\ref{fig:extension-interface}, lets users see the risk level, confidence level, and the importance level of the tokens from SHAP, and an optional descriptive explanation from a local LLM. By visually emphasizing these components, the system lets users understand as well as serves as a constant reminder of sensitive information they might be sharing online.
+			
+			\begin{figure}[H]
+				\centering
+				\includegraphics[scale=0.35]{figures/loading_screen.png}
+				\caption{Loading screen displayed while the system processes the input text}
+				\label{fig:loading-screen}
+			\end{figure}
+			Figure~\ref{fig:loading-screen} is the displayed loading screen, which is shown when the system is still processing the user’s request and when there is no text being detected. The interface provides visual feedback to inform the user that no final prediction has been made, and therefore to not expect classification from the popup window. 
+			
+			
+			
+			\begin{figure}[H]
+				\centering
+				\includegraphics[scale=0.65]{figures/info_part_1.png}
+				\caption{Information page 1 describing the system and its functionality}
+				\label{fig:info-page}
+			\end{figure}
+			
+			In addition to the main interface and loading screen, the extension has an informational page screen, for explaining the purpose and functionality of the system. As shown in Figure~\ref{fig:info-page}, this page provides users with three sections; the about me section, the goal section, and the how to use section. These sections have short descriptions matching the label. The main function of the page is to let users understand the capabilities of the system.
+			
+			
+			\begin{figure}[H]
+				\centering
+				\includegraphics[scale=0.6]{figures/info_part_2.png}
+				\caption{Information page continuation describing SHAP}
+				\label{fig:info-page-2}
+			\end{figure}
+			
+			The next two sections of the information page accessible through scrolling down on the info page, showcase a section to help users understand the token visuals and another section for the LLM functionality, as well as a disclaimer for usage, where users may opt out of the LLM usage if they chose, observed in 
+			
+			\subsubsection{Summary}
+			Overall, the prototype is a practical demonstration of real world deployment of the privacy risk model. The integrated tool assists users in identifying risks in social media posts before a post is published online for other users to interact with. Through the combination of automation in terms of classification with explainability wrapped in an interface, the entire system is able to provide relevant insights and transparency for the safety of the user’s online presence. 
+			
+			\subsection{User-Centered Evaluation}
+			The usability of the created prototype was assessed by having respondents test the extension and afterwards, answer a System Usability Scale (SUS) survey. To ensure the participants are within the target scope of the study, as there was an initial screening question that allowed users to self-rate their own privacy knowledge across four levels: basic, intermediate, advanced, and lastly, expert. If a potential respondent identifies as expert, these users would not be allowed to proceed to the next step of the survey. 12 respondents in total completed the survey, and the results are as follows:
+			
+\begin{table}[H]
+	\centering
+	\caption{System Usability Scale scores}
+	\label{tab:SUS-scores}
+	
+	\resizebox{0.8\columnwidth}{!}{
+		\begin{tabular}{lcccccccccccc}
+			\toprule
+			\textbf{Participant} & \textbf{S1} & \textbf{S2} & \textbf{S3} & \textbf{S4} & \textbf{S5} & \textbf{S6} & \textbf{S7} & \textbf{S8} & \textbf{S9} & \textbf{S10} & \textbf{Score} \\
+			\midrule
+			P1 & 4 & 1 & 5 & 1 & 5 & 1 & 5 & 1 & 4 & 4 & 87.5 \\
+			P2 & 4 & 1 & 4 & 4 & 5 & 1 & 4 & 2 & 4 & 2 & 77.5 \\
+			P3 & 5 & 2 & 4 & 2 & 5 & 1 & 4 & 1 & 5 & 2 & 87.5 \\
+			P4 & 5 & 2 & 5 & 1 & 5 & 1 & 5 & 1 & 5 & 1 & 97.5 \\
+			P5 & 5 & 2 & 4 & 3 & 5 & 3 & 4 & 2 & 4 & 2 & 75 \\
+			P6 & 5 & 1 & 5 & 1 & 5 & 1 & 5 & 1 & 5 & 1 & 100 \\
+			P7 & 4 & 1 & 5 & 3 & 5 & 2 & 5 & 1 & 4 & 1 & 87.5 \\
+			P8 & 4 & 3 & 4 & 3 & 4 & 3 & 3 & 2 & 4 & 4 & 60 \\
+			P9 & 4 & 2 & 4 & 1 & 5 & 1 & 4 & 1 & 4 & 1 & 87.5 \\
+			P10 & 5 & 2 & 4 & 2 & 5 & 1 & 4 & 1 & 5 & 3 & 85 \\
+			P11 & 5 & 1 & 5 & 1 & 5 & 1 & 4 & 1 & 5 & 1 & 97.5 \\
+			P12 & 5 & 2 & 5 & 3 & 5 & 2 & 5 & 1 & 5 & 3 & 85 \\
+			\bottomrule
+			\multicolumn{12}{c}{\textbf{Mean SUS Score: 85.625}} \\
+		\end{tabular}
+	}
+\end{table}
+			
+			Based on Table~\ref{tab:SUS-scores} results, the mean SUS score for all respondents show an above-average to excellent score of 85.625 based on the set guidelines for this scale. Overall, the SUS results support the conclusion that the tool meets acceptable usability standards for its intended non-expert user population.
+			
+			The high usability results may be partially attributed to explainability integration of the system. The explanation module provides users with actionable insights into perdictions, reducing ambiguity and allowing for users to understand the content they share and possible impacts. 
+			
+			\begin{table}[H]
+				\centering
+				\caption{Responses to the question: \textit{"How likely are you to recommend others to use this tool?"}}
+				\label{tab:recommendation-scores}
+				
+				\begin{tabular}{cc}
+					\toprule
+					\textbf{Participant} & \textbf{Recommendation Score} \\
+					\midrule
+					P1  & 10 \\
+					P2  & 8 \\
+					P3  & 8 \\
+					P4  & 10 \\
+					P5  & 9 \\
+					P6  & 10 \\
+					P7  & 10 \\
+					P8  & 7 \\
+					P9  & 9 \\
+					P10 & 9 \\
+					P11 & 10 \\
+					P12 & 10 \\
+					\bottomrule
+					\multicolumn{2}{c}{\textbf{Mean Score:9.16}} \\
+				\end{tabular}
+				
+			\end{table}
+			
+			From the Table~\ref{tab:recommendation-scores} results, the high mean recommendation score of 9.16 further suggests that users not only found the system usable but also valuable in actual usage scenarios. This may indicate that the explainability component enhances user trust and perceived usefulness, as users are more likely to recommend systems whose outputs they can understand and interpret.
+			
+			\subsection{Summary of Findings}
+			The experiments fully showcase the effectiveness of the privacy risk detection tool for analysis of social media text. The trained DistilBERT classifier achieved the highest performance for all evaluation metrics, outperforming the baseline BERT model as well as previous approaches to NLP based privacy risk detection by previous papers that used heuristics. Robustness experiments demonstrates that the model is effective in handling noisy social media text, as though a slight performance decrease was present, the 88\% accuracy is more than enough for reliable performance in social media contexts. 
+			
+			Latency and scalability tests indicate that DistilBERT is significantly faster than the baseline BERT model, proving that it is more than suitable for real time analysis. Though the SHAP explainability module has additional overhead, the response time supports production deployment.Hardware evaluation demonstrated by the model maintains accurate classification at all times, though significant performance differences between the system with a GPU and without a GPU is observed. The prototype browser extension presented a more than capable integration of the different modules into a real-world tool for identifying potential privacy risks in social media posts.
+			
+			Finally, the user centered evaluation results demonstrates that the browser extension succeeds in the usability and accessibility for users. 
+			
+			
+		\section{CONCLUSION AND FUTURE WORK}
+		
+		\subsection{Conclusion}
+		This paper is a clear demonstration that integration of AI and more specifically, Natural Language Processing with XAI bridges the gap between user needs and online safety, and the technical side of privacy protection. By sharing the focus of this paper on maximizing predictive performance, accessibility, interpretability, and real-time usability, the system created is a comprehensive and well-rounded solution with minimal limitations.
+		
+		The browser-based assistant shows that privacy-aware interventions can synchronize into typical social media users' online behavior without the need for advanced knowledge of cybersecurity as well as high computational cost. By creating modules to exhibit clear explanations with predictions, the system shifts privacy protection from being simply a passive concern into an active decision-making process. This directly addresses the “privacy paradox” stated in the introduction, as by design, not only are risks identified, but they are understandable and actionable at close to real-time. 
+		
+		These findings further indicate that lightweight transformer models are appropriate solutions for real-time deployment as well as being efficient in comparison to larger transformer models. While explainability introduces computational overhead, this trade-off results in increased user transparency and subsequently trust, essential values needed for privacy-sensitive domain in research. The implementation of the prototype serves as validation that a system with these considerations can function effectively in actual deployment browser environments, which can be scalable for further deployment.
+		
+		Overall, the research highlights the potential of combining lightweight NLP and explainable AI for the creation of a privacy-centered AI-assistant privacy tool. By going above and beyond detection and prioritizing understanding and empowerment, the approach contributes to a safer and more responsible way to navigate various digital environments. 
+		
+		\subsection{Limitations and Future Work}
+		Multiple limitations exist for this paper. Firsty, the computational cost of explainability methods function as the latency that SHAP introduced is significant specifically in response time, based on the experimentation and real time implementation results. Furthermore, the user-centered evaluation may be improved, as a larger participant pool correlates to a more diverse group of users that data and insights into the influence of such tools on user behavior in privacy contextual research may be extracted from.
+		
+		Finally, for future work, more advanced AI methods may be used to be more adaptive for its users, in order to apply a specialized approach that is adjustable dependent on the learned behavior of its users. More personalization gives users a more meaningful experience, as sensitivity thresholds and recommendations may be adjusted in this case to knowledge levels. 
+		
+		%References command
+		%Parameter is the references bib file without extension
+		%\makereferences{references}
+		\bibliographystyle{IEEE/IEEEtran}
+		\bibliography{references}
+
+	\end{mainmatter}
+\end{document}

@@ -1,0 +1,11 @@
+\textbf {\underline {TABLE}}~\hfill \textbf {\underline {PAGE}}\par 
+\contentsline {table}{\numberline {1}{\ignorespaces Initial Dataset Specifications}}{13}{}%
+\contentsline {table}{\numberline {2}{\ignorespaces Implementation Setup Specifications}}{14}{}%
+\contentsline {table}{\numberline {3}{\ignorespaces Backend Python Dependencies}}{17}{}%
+\contentsline {table}{\numberline {4}{\ignorespaces Evaluation Metrics and Their Purposes}}{24}{}%
+\contentsline {table}{\numberline {5}{\ignorespaces Performance Comparison of Classification Models}}{28}{}%
+\contentsline {table}{\numberline {6}{\ignorespaces Robustness Evaluation Under Noisy Text Conditions}}{30}{}%
+\contentsline {table}{\numberline {7}{\ignorespaces Hardware Performance Comparison}}{32}{}%
+\contentsline {table}{\numberline {8}{\ignorespaces Latency Overhead of Explainability Module}}{33}{}%
+\contentsline {table}{\numberline {9}{\ignorespaces System Usability Scale scores}}{39}{}%
+\contentsline {table}{\numberline {10}{\ignorespaces Responses to the question: \textit {"How likely are you to recommend others to use this tool?"}}}{40}{}%

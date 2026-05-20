@@ -1,0 +1,1055 @@
+%% An example BibTeX database for the official IEEEtran.bst BibTeX style file.
+%% [IEEEexample.bib v1.10 Copyright (c) 2002 Michael Shell]
+%% EDITED FOR CMSC 190 ICS use - gaflores 2006
+%
+% I. Available tags(Types of references):
+%
+% MASTERSTHESIS
+%     (mastersthesis) master's thesis
+%     (mastersthesis) master's thesis with a type field
+% PHDTHESIS
+%     (phdthesis) Ph.D. dissertation with a URL field
+%
+% ARTICLE
+%     (article) an article in a journal
+%     (article) journal article using et al.
+%     (article) journal article with large page numbers
+%     (article) journal article with dual months 
+%     (article) journal article to be published as an article entry type
+% INPROCEEDINGS
+%     (inproceedings) a paper in a conference proceedings
+%     (inproceedings) conference paper with an address and days
+%     (inproceedings) conference paper with volume number
+%     (inproceedings) conference paper with a paper number
+%     (inproceedings) conference paper with a postdeadline type paper
+%     (inproceedings) presented at a conference
+%
+% BOOK
+%     (book) book
+%     (book) book with editor and no author
+%     (book) book with edition, author and editor
+%     (book) book with series and volume
+% INBOOK
+%     (inbook) inbook with chapter number
+%     (inbook) inbook with pages and note
+% INCOLLECTION
+%     (incollection) incollection with author and editor
+%     (incollection) incollection with series
+%     (incollection) incollection with author, editor, chapter and pages
+%     (incollection) incollection with a large number of authors
+%
+% MANUAL
+%     (manual) a data book as a manual
+% TECHREPORT
+%     (techreport) technical report
+%     (techreport) technical report with type
+%
+% PERIODICAL
+%     (periodical) a periodical
+% ELECTRONIC
+%     (electronic) Website with and/or without author
+%     (electronic) electronic with a howpublished information field 
+%     (electronic) electronic with an organization and address
+% 
+% UNPUBLISHED
+%     (unpublished) an unpublished work
+% MISC
+%     (misc) journal article to be published as a misc entry type
+%     (misc) misc for a techreport like reference
+%     (misc) misc for a white paper
+%     (misc) misc for a data sheet
+%     (misc) a private communication as a misc entry type
+%     (misc) an internet request for comments (RFC) as a misc entry
+%
+% II. Example references:
+
+% master's thesis, often the University name will be abbreviated and the
+% state or country will be included in the address. The type field can
+% used to override the default type "Master's thesis"
+% From the June 2002 issue of "IEEE Transactions on Microelectromechanical
+% Systems", page 186, reference #11.
+@mastersthesis{IEEEexample:masters,
+	author        = "Nin C. Loh",
+	title         = "High-Resolution Micromachined Interferometric
+	Accelerometer",
+	school        = "Massachusetts Institute of Technology",
+	address       = "Cambridge",
+	year          = "1992"
+};
+
+% master's thesis with a type field
+% From the August 2001 issue of "IEEE/ACM Transactions on Networking",
+% page 391, reference #12.
+@mastersthesis{IEEEexample:masterstype,
+	author        = "A. Karnik",
+	title         = "Performance of {TCP} Congestion Control with Rate
+	Feedback: {TCP/ABR} and Rate Adaptive {TCP/IP}",
+	school        = "Indian Institute of Science",
+	type          = "M. Eng. thesis",
+	address       = "Bangalore, India",
+	month         = jan,
+	year          = "1999"
+};
+
+% Ph.D. dissertation with a URL field, the university is abbreviated
+% From the October 2001 issue of "IEEE/ACM Transactions on Networking",
+% page 590, reference #11.
+@phdthesis{IEEEexample:phdurl,
+	author        = "Q. Li",
+	title         = "Delay Characterization and Performance Control of
+	Wide-area Networks",
+	school        = "Univ. of Delaware",
+	address       = "Newark",
+	month         = may,
+	year          = "2000",
+	url           = "http://www.ece.udel.edu/~qli"
+};
+
+% an article in a journal
+% Note the use of the IEEE_J_EDL string, defined in the IEEEabrv.bib file,
+% for the journal name. IEEEtran.bst defines the BibTeX standard three
+% letter month codes per IEEE style.
+% From the June 2002 issue of "IEEE Transactions on Electron Devices",
+% page 996, reference #16.
+@article{IEEEexample:article_typical,
+	author        = "S. Zhang and C. Zhu and J. K. O. Sin and P. K. T. Mok",
+	title         = "A Novel Ultrathin Elevated Channel Low-temperature 
+	Poly-{Si} {TFT}",
+	journal       = "IEEE Transactions on Electron Devices",
+	volume        = "20",
+	month         = nov,
+	year          = "1999",
+	pages         = "569-571"
+};
+
+% journal article using et al.
+% The (five) authors are actually: F. Delorme, S. Slempkes, G. Alibert, 
+% B. Rose, J. Brandon
+% The month (July) was not given here.
+% From the September 1998 issue of "IEEE Journal on Selected Areas in
+% Communications", page 1257, reference #28.
+@article{IEEEexample:articleetal,
+	author        = "F. Delorme and others",
+	title         = "Butt-jointed {DBR} Laser With 15 {nm} Tunability Grown
+	in Three {MOVPE} Steps",
+	journal       = "Electron. Lett.",
+	volume        = "31",
+	number        = "15",
+	year          = "1995",
+	pages         = "1244-1245"
+};
+
+% journal article with large page numbers, IEEE will divide numbers 5 digits
+% or longer into groups of three with small spaces between them. Page ranges
+% can be separated via either "-" or "--", IEEEtran.bst will automatically
+% convert the separator dash(es) to "--".
+% Authors and/or IEEE do not always provide/use the journal number, but it
+% was used in this case. IEEEtran.bst can be configured to ignore journal
+% numbers if desired.
+% From the August 2000 issue of "IEEE Photonics Technology Letters",
+% page 1039, reference #11.
+@article{IEEEexample:articlelargepages,
+	author        = "A. Castaldini and A. Cavallini and B. Fraboni
+	and P. Fernandez and J. Piqueras",
+	title         = "Midgap Traps Related to Compensation Processes in
+	{CdTe} Alloys",
+	journal       = "Phys. Rev. B.",
+	volume        = "56",
+	number        = "23",
+	year          = "1997",
+	pages         = "14897-14900"
+};
+
+% journal article with dual months 
+% use the BibTeX "#" concatenation operator
+% From the March 2002 issue of "IEEE Transactions on Mechatronics",
+% page 21, reference #8.
+@article{IEEEexample:articledualmonths,
+	author        = "Y. Okada and K. Dejima and T. Ohishi",
+	title         = "Analysis and Comparison of {PM} Synchronous Motor and
+	Induction Motor Type Magnetic Bearings",
+	journal       = "IEEE Transactions on Mechatronics",
+	volume        = "31",
+	month         = sep # "/" # oct,
+	year          = "1995",
+	pages         = "1047-1053"
+};
+
+% journal article to be published as an article entry type
+% year is required, so if absent, use the year field to hold
+% the "submitted for publication" in order to avoid a warning for
+% the missing year field.
+% From the June 2002 issue of "IEEE Transactions on Information Theory",
+% page 1461, reference #21.
+@article{IEEEexample:TBParticle,
+	author        = "N. Kahale and R. Urbanke",
+	title         = "On the Minimum Distance of Parallel and Serially
+	Concatenated Codes",
+	journal       = "IEEE Transactions on Information Theory",  
+	year          = "submitted for publication"
+};
+
+@article{Papadakis83,
+	author      = "Emmanuel P. Papadakis",    
+	title       = "Why and What for (Four): The Basis for Writing a Good Introduction",
+	journal     = "Materials Evaluation",
+	month       = jan,
+	year        = "1983"
+};
+
+% a paper in a conference proceedings
+% "conference" can be used as an alias for "inproceedings"
+% From the June 2002 issue of "Journal of Microelectromechanical Systems",
+% page 205, reference #16.
+@inproceedings{IEEEexample:conf_typical,
+	author        = "R. K. Gupta and S. D. Senturia",
+	title         = "Pull-in Time Dynamics as a Measure of Absolute Pressure",
+	booktitle     = "Proc. {IEEE} International Workshop on
+	Microelectromechanical Systems ({MEMS}'97)",
+	address       = "Nagoya, Japan",
+	month         = jan,
+	year          = "1997",
+	pages         = "290-294"
+};
+
+% conference paper with an address and days. Some journals capitalize the
+% letters in "Globecom", this one did not.
+% From the May 2002 issue of "IEEE Transactions on Communications",
+% page 697, reference #12.
+@inproceedings{IEEEexample:confwithadddays,
+	author        = "M. S. Yee and L. Hanzo",
+	title         = "Radial Basis Function Decision Feedback Equaliser
+	Assisted Burst-by-burst Adaptive Modulation",
+	booktitle     = "Proc. {IEEE} Globecom '99",
+	address       = "Rio de Janeiro, Brazil",
+	month         = dec # " 5--9,",
+	year          = "1999",
+	pages         = "2183-2187"
+};
+
+% conference paper with volume number. A conference proceedings with a vol
+% number is a little uncommon, note that the vol number is placed
+% before the address in the formatted bibliography entry
+% From the April 2002 issue of "IEEE/ACM Transactions on Networking",
+% page 181, reference #26.
+@inproceedings{IEEEexample:confwithvolume,
+	author        = "M. Yajnik and S. B. Moon and J. Kurose and D. Towsley",
+	title         = "Measurement and Modeling of the Temporal Dependence in
+	Packet Loss",
+	booktitle     = "Proc. {IEEE} {INFOCOM}'99",
+	volume        = "1",
+	address       = "New York, NY",
+	month         = mar,
+	year          = "1999",
+	pages         = "345-352"
+};
+
+% conference paper with a paper number, the type field can be used to
+% override the word "paper", e.g., type = "postdeadline paper". A type
+% can be given even without a paper  field.
+% Also, IEEEtran.bst can be configured to ignore paper numbers and types.
+% From the May 2002 issue of "Journal of Lightwave Technology",
+% page 807, reference #4.
+@inproceedings{IEEEexample:confwithpaper,
+	author        = "M. Wegmuller and J. P. von der Weid and P. Oberson
+	and N. Gisin",
+	title         = "High Resolution Fiber Distributed Measurements With
+	Coherent {OFDR}",
+	booktitle     = "Proc. {ECOC}'00",
+	year          = "2000",
+	paper         = "11.3.4",
+	pages         = "109"
+};
+
+% conference paper with a postdeadline type paper, the paper field is
+% optional.
+% From the August 2000 issue of "IEEE Photonics Technology Letters",
+% page 1087, reference #12.
+@inproceedings{IEEEexample:confwithpapertype,
+	author        = "B. Mikkelsen and G. Raybon and R.-J. Essiambre and
+	K. Dreyer and Y. Su. and L. E. Nelson and J. E. Johnson
+	and G. Shtengel and A. Bond and D. G. Moodie and
+	A. D. Ellis",
+	title         = "160 {Gbit/s} Single-channel Transmission Over 300 km 
+	Nonzero-dispersion Fiber With Semiconductor Based
+	Transmitter and Demultiplexer",
+	booktitle     = "Proc. {ECOC}'99",
+	year          = "1999",
+	paper         = "2-3",
+	type          = "postdeadline paper",
+	pages         = "28-29"
+};
+
+% presented at a conference
+% intype overrides the default "in" and causes the booktitle not to be
+% emphasized (rendered in italics).
+% From the February 2002 issue of "IEEE/ACM Transactions on Networking",
+% page 163, reference #6.
+@inproceedings{IEEEexample:presentedatconf,
+	author        = "S. G. Finn and M. M{\'e}dard and R. A. Barry",
+	title         = "A Novel Approach to Automatic Protection Switching
+	Using Trees",
+	intype        = "presented at the",
+	booktitle     = "Proc. Int. Conf. Commun.",
+	year          = "1997"
+};
+
+% a book
+% From the May 2002 issue of "IEEE Transactions on Magnetics",
+% page 1466, reference #4.
+@book{IEEEexample:book_typical,
+	author        = "B. D. Cullity",
+	title         = "Introduction to Magnetic Materials",
+	publisher     = "Addison-Wesley",
+	address       = "Reading, MA",
+	year          = "1972"
+};
+
+% book with editor and no author
+% From the June 2002 issue of "IEEE Transactions on Information Theory",
+% page 1725, reference #1.
+@book{IEEEexample:bookwitheditor,
+	editor        = "J. C. Candy and G. C. Temes",
+	title         = "Oversampling Delta-Sigma Data Converters Theory,
+	Design and Simulation",
+	publisher     = "{IEEE} Press.",
+	address       = "New York",
+	year          = "1992"
+};
+
+% book with edition, author and editor
+% Note that the standard BibTeX styles do not support book entries with both
+% author and editor fields, but IEEEtran.bst does.
+% The standard BibTeX way of specifying the edition is to use capitalized
+% ordinal words such as "First", "Second", etc. Most .bst files can convert
+% up to about "Fifth" into the format needed. IEEEtran.bst can convert up
+% to "Tenth" to the "Arabic ordinal" form IEEE uses (e.g., "10th"). For
+% editions over the tenth, it is best to use the "Arabic ordinal" form for
+% IEEE related work (e.g., "101st")
+% Note how "Jr." has to be entered.
+% From the May 2002 issue of "Journal of Lightwave Technology", page 856,
+% reference #17.
+@book{IEEEexample:book,
+	author        = "S. M. Metev and V. P. Veiko",
+	editor        = "Osgood, Jr., R. M.",
+	title         = "Laser Assisted Microtechnology",
+	edition       = "Second",
+	publisher     = "Springer-Verlag",
+	address       = "Berlin, Germany",
+	year          = "1998"
+};
+
+% book with series and volume
+% From the January 2000 issue of "IEEE Transactions on Communications",
+% page 11, reference #31.
+@book{IEEEexample:bookwithseriesvolume,
+	editor        = "J. Breckling",
+	title         = "The Analysis of Directional Time Series: Applications to
+	Wind Speed and Direction",
+	series        = "Lecture Notes in Statistics",
+	publisher     = "Springer",
+	address       = "Berlin, Germany",
+	year          = "1989",
+	volume        = "61"
+};
+
+% inbook with chapter number. The pages field could also have been given.
+% The chapter number could be changed to something else such as a section
+% number via the type field: type = "sec.".
+% From the May 2002 issue of "IEEE Transactions on Circuits and Systems---I: 
+% Fundamental Applications and Theory", page 638, reference #22.
+@inbook{IEEEexample:inbook,
+	author        = "H. E. Rose",
+	title         = "A Course in Number Theory",
+	publisher     = "Oxford Univ. Press",
+	address       = "New York, NY",
+	year          = "1988",
+	chapter       = "3"
+};
+
+% inbook with pages and note. The language field is not set to Russian
+% because the title is presented here in its translated, English, form.
+% From the May 2002 issue of "IEEE Transactions on Magnetics", page 1533,
+% reference #5.
+@inbook{IEEEexample:inbookpagesnote,
+	author        = "B. K. Bul",
+	title         = "Theory Principles and Design of Magnetic Circuits",
+	publisher     = "Energia Press",
+	address       = "Moscow",
+	year          = "1964",
+	pages         = "464",
+	note          = "(in Russian)"
+};
+
+@inbook{Zobel97,
+	author      = "Justin Zobel",
+	title       = "Writing for Computer Science",
+	publisher   = "Springer-Verlag",
+	address     = "Singapore",
+	year        = "1997",
+	chapter     = "1",
+	page        = "4"
+};
+
+% incollection with author and editor
+% From the May 2002 issue of "Journal of Lightwave Technology",
+% page 807, reference #7.
+@incollection{IEEEexample:incollection,
+	author        = "W. V. Sorin",
+	editor        = "D. Derickson",
+	title         = "Optical Reflectometry for Component Characterization",
+	booktitle     = "Fiber Optic Test and Measurement",
+	publisher     = "Prentice-Hall",
+	address       = "Englewood Cliffs, NJ",
+	year          = "1998"
+};
+
+% incollection with series
+% From the April 2000 issue of "IEEE Transactions on Communication",
+% page 609, reference #3.
+@incollection{IEEEexample:incollectionwithseries,
+	author        = "J. B. Anderson and K. Tepe",
+	title         = "Properties of the Tailbiting {BCJR} Decoder",
+	booktitle     = "Codes, Systems and Graphical Models",
+	series        = "{IMA} Volumes in Mathematics and Its Applications",
+	publisher     = "Springer-Verlag",
+	address       = "New York",
+	year          = "2000"
+	
+};
+
+% incollection with author, editor, chapter and pages
+% From the January 2000 issue of "IEEE Transactions on Communications",
+% page 16, reference #9.
+@incollection{IEEEexample:incollection_chpp,
+	author        = "P. Hedelin and P. Knagenhjelm and M. Skoglund",
+	editor        = "W. B. Kleijn and K. K. Paliwal",
+	title         = "Theory for Transmission of Vector Quantization Data",
+	booktitle     = "Speech Coding and Synthesis",
+	publisher     = "Elsevier Science",
+	address       = "Amsterdam, The Netherlands",
+	year          = "1995",
+	chapter       = "10",
+	pages         = "347-396"
+};
+
+% incollection with a large number of authors, some authors/journals will
+% use et al. for so many names. IEEEtran.bst can be configured to do this
+% if desired, or "R. M. A. Dawson and others" can be used instead.
+% Note that IEEE may not include the publisher for incollection entries -
+% IEEEtran.bst will not issue a warning if the publisher is missing for
+% incollections - but other .bst files often will.
+% From the June 2002 issue of "IEEE Transactions on Electron Devices",
+% page 996, reference #12.
+@incollection{IEEEexample:incollectionmanyauthors,
+	author        = "R. M. A. Dawson and Z. Shen and D. A. Furst and
+	S. Connor and J. Hsu and M. G. Kane and R. G. Stewart and
+	A. Ipri and C. N. King and P. J. Green and R. T. Flegal
+	and S. Pearson and W. A. Barrow and E. Dickey and K. Ping
+	and C. W. Tang and S. Van. Slyke and
+	F. Chen and J. Shi and J. C. Sturm and M. H. Lu",
+	title         = "Design of an Improved Pixel for a Polysilicon 
+	Active-Matrix Organic {LED} Display",
+	booktitle     = "{SID} Tech. Dig.",
+	volume        = "29",
+	year          = "1998",
+	pages         = "11-14"
+};
+
+% A Motorola data book as a manual
+% It is somewhat unusual to include the data book part number.
+% in the title. It might be more correct to put this information
+% in the howpublished field instead.
+% From the December 2000 issue of "IEEE Transactions on Communications",
+% page 1986, reference #10.
+@manual{IEEEexample:motmanual,
+	title         = "{FLEXChip} Signal Processor ({MC68175/D})",
+	organization  = "Motorola",
+	year          = "1996"
+};
+
+% same reference, but using IEEEtran's howpublished extension
+@manual{IEEEexample:motmanualhowpub,
+	title         = "{FLEXChip} Signal Processor",
+	howpublished  = "{MC68175/D}",
+	organization  = "Motorola",
+	year          = "1996"
+};
+
+% technical report
+% From the August 2001 issue of "IEEE/ACM Transactions on Networking",
+% page 490, reference #15.
+@techreport{IEEEexample:techrep,
+	author        = "R. Jain and K. K. Ramakrishnan and D. M. Chiu",
+	title         = "Congestion Avoidance in Computer Networks with a 
+	Connectionless Network Layer",
+	institution   = "Digital Equipment Corporation",
+	address       = "MA",
+	number        = "DEC-TR-506",
+	month         = aug,
+	year          = "1987"
+};
+
+% technical report with type
+% for those times when "Tech. Rep." needs to be modified
+% From the February 2001 issue of "IEEE/ACM Transactions on Networking",
+% page 46, reference #8.
+@techreport{IEEEexample:techreptype,
+	author        = "J. Padhye and V. Firoiu and D. Towsley",
+	title         = "A Stochastic Model of {TCP} {R}eno Congestion Avoidance
+	and Control",
+	institution   = "Univ. of Massachusetts",
+	address       = "Amherst, MA",
+	type          = "CMPSCI Tech. Rep.",
+	number        = "99-02",
+	year          = "1999"
+};
+
+% technical report with type
+% for those times when "Tech. Rep." needs to be modified
+% This reference did not have an address.
+% From the January 2000 issue of "IEEE Transactions on Communications",
+% page 117, reference #6.
+@techreport{IEEEexample:techreptypeii,
+	author        = "D. Middleton and A. D. Spaulding",
+	title         = "A Tutorial Review of Elements of Weak Signal Detection
+	in Non-{G}aussian {EMI} Environments",
+	institution   = "National Telecommunications and Information
+	Administration ({NTIA}), U.S. Dept. of Commerce",
+	type          = "NTIA Report",
+	number        = "86-194",
+	month         = may,
+	year          = "1986"
+};
+
+% a periodical
+% From the April 2001 issue of "IEEE/ACM Transactions on Networking",
+% page 160, reference #1.
+% sort key is needed for sorting styles
+@periodical{IEEEexample:periodical,
+	title         = "IEEE/ACM Transactions on Networking, Special Issue on Wireless {ATM}",
+	volume        = "3",
+	month         = aug,
+	year          = "1996",
+	key           = "IEEE"
+};
+
+% the IEEE website
+% sort key is needed for sorting styles
+@electronic{IEEEexample:IEEEwebsite,
+	title         = "The {IEEE} Website",
+	url           = "http://www.ieee.org/",
+	year          = "2002",
+	key           = "IEEE"
+};
+
+% TeX User Group Bibliography Archive
+@electronic{IEEEexample:beebe_archive,
+	author        = "Nelson H. F. Beebe",
+	title         = "{\TeX\ }User Group Bibliography Archive",
+	url           = "http://www.math.utah.edu:8080/pub/tex/bib/index-table.html",
+	month         = may,
+	year          = "2002"
+};
+
+% electronic with a howpublished information field 
+% From the August 2001 issue of "IEEE/ACM Transactions on Networking",
+% page 391, reference #7.
+@electronic{IEEEexample:electronhowinfo,
+	author        = "V. Jacobson",
+	title         = "Modified {TCP} Congestion Avoidance Algorithm",
+	howpublished  = "end2end-interest mailing list",
+	url           = "ftp://ftp.isi.edu/end2end/end2end-interest-1990.mail",
+	month         = apr,
+	year          = "1990"
+};
+
+% electronic with a howpublished information field 
+% From the August 2001 issue of "IEEE/ACM Transactions on Networking",
+% page 418, reference #31.
+@electronic{IEEEexample:electronhowinfo2,
+	author        = "V. Valloppillil and K. W. Ross",
+	title         = "Cache Array Routing Protocol v1.1",
+	howpublished  = "Internet draft",
+	url           = "http://ds1.internic.net/internet-drafts/draft-vinod-carp-v1-03.txt",
+	year          = "1998"
+};
+
+% electronic with an organization and address
+% From the February 2002 issue of "IEEE/ACM Transactions on Networking",
+% page 114, reference #15.
+@electronic{IEEEexample:electronorgadd,
+	author        = "D. H. Lorenz and A. Orda",
+	title         = "Optimal Partition of {QoS} Requirements on Unicast
+	Paths and Multicast Trees",
+	organization  = "Dept. Elect. Eng., Technion",
+	address       = "Haifa, Israel",
+	url           = "ftp://ftp.technion.ac.il/pub/supported/ee/Network/lor.mopq98.ps",
+	month         = jul,
+	year          = "1998"
+};
+
+% an unpublished work
+% for unpublished types, the note field is required. IEEE usually
+% just uses the word "unpublished" for the note.
+% From the August 2001 issue of "IEEE/ACM Transactions on Networking",
+% page 391, reference #16.
+@unpublished{IEEEexample:unpublished,
+	author        = "T. J. Ott and N. Aggarwal",
+	title         = "{TCP} over {ATM}: {ABR} or {UBR}",
+	note          = "Unpublished"
+};
+
+% journal article to be published as a misc entry type
+% date information like month and year is optional
+% However, the article form like that below may be a better approach.
+% From the May 2002 issue of "IEEE Journal of Selected Areas in 
+% Communication", page 725, reference #3.
+@misc{IEEEexample:TBPmisc,
+	author        = "M. Coates and A. Hero and R. Nowak and B. Yu",
+	title         = "Internet Tomography",
+	howpublished  =  "IEEE Journal of Selected Areas in Communication",
+	month         = may,
+	year          = "2002",
+	note          = "to be published"
+};
+
+% misc for a techreport like reference
+% techreport is not perfectly suitable because this entry lacks
+% an institution field
+% From the August 2001 issue of "IEEE/ACM Transactions on Networking",
+% page 490, reference #22.
+@misc{IEEEexample:miscforum,
+	author        = "L. Roberts",
+	title         = "Enhanced Proportional Rate Control Algorithm {PRCA}",
+	howpublished  = "{ATM} Forum Contribution 94-0735R1",
+	month         = aug,
+	year          = "1994"
+};
+
+% misc for a white paper
+% From the August 2001 issue of "IEEE/ACM Transactions on Networking",
+% page 478, reference #4 - Note that the reference there (improperly?)
+% used the author field for "Cisco".
+@misc{IEEEexample:whitepaper,
+	title         = "Advanced {QoS} Services for the Intelligent Internet",
+	howpublished  = "White Paper",
+	organization  = "Cisco",
+	month         = may,
+	year          = "1997"
+};
+
+@inproceedings{Rea2025Nona,
+	author = {Ralph Kenneth Rea and Rizza DC. Mercado},
+	title = {Nona: An NLP-Powered Mapping of Service Interruptions using Online Public Announcements},
+	booktitle = {2025 ICS Undergraduate Research Symposium},
+	year = {2025},
+	organization = {Institute of Computer Science, University of the Philippines Los Baños},
+	month = {},
+	pages = {},
+	note = {Presented to the Faculty of the Institute of Computer Science, University of the Philippines Los Baños in partial fulfillment of the requirements for the Degree of Bachelor of Science in Computer Science}
+}
+
+
+% misc for a data sheet
+% From the November 2000 issue of "IEEE Photonics Technology Letters",
+% page 1551, reference #6.
+@misc{IEEEexample:datasheet,
+	title         = "{PDCA12-70} data sheet",
+	organization  = "Opto Speed SA",
+	address       = "Mezzovico, Switzerland"
+};
+
+% a private communication as a misc entry type
+% sometimes the designation "personal communication" is used instead
+% From the June 2002 issue of "IEEE Transactions on Information Theory",
+% page 1725, reference #16.
+@misc{IEEEexample:private,
+	author        = "S. Konyagin",
+	howpublished  = "private communication",
+	year          = "1998"
+};
+
+% an internet request for comments (RFC) as a misc entry type
+% It would also be nice to add a URL to these types of things.
+% RFCs can also be handled as electronic references.
+% From the April 2002 issue of "IEEE/ACM Transactions on Networking",
+% page 181, reference #14.
+@misc{IEEEexample:miscrfc,
+	author        = "K. K. Ramakrishnan and S. Floyd",
+	title         = "A Proposal to Add Explicit Congestion
+	Notification ({ECN}) to {IP}",
+	howpublished  = "RFC 2481",
+	month         = jan,
+	year          = "1999"
+};
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% An example of a IEEEtran control entry which can change some IEEEtran.bst
+% settings. An entry like this must be cited via \bstctlcite{} command
+% before the first real \cite{}. The same entry key cannot be called twice
+% (just like multiple \cite{} of the same entry key place only one entry
+% in the bibliography.)
+% The available control fields are:
+% 
+% CTLuse_article_number
+% "no" turns off the display of the number for articles.
+% "yes" enables
+%
+% CTLuse_paper
+% "no" turns off the display of the paper and type fields in inproceedings.
+% "yes" enables
+% 
+% CTLuse_forced_etal 
+% "no" turns off the forced use of "et al."
+% "yes" enables
+% 
+% CTLmax_names_forced_etal
+% The maximum number of names that can be present beyond which an "et al."
+% usage is forced. Be sure that CTLnames_show_etal (below)
+% is not greater than this value!
+% 
+% CTLnames_show_etal
+% The number of names that will be shown with a forced "et al.".
+% Must be less than or equal to CTLmax_names_forced_etal
+% 
+% CTLuse_alt_spacing 
+% "no" turns off the alternate interword spacing for entries with URLs.
+% "yes" enables
+% 
+% CTLalt_stretch_factor
+% If alternate interword spacing for entries with URLs is enabled, this is
+% the interword spacing stretch factor that will be used. For example, the
+% default "4" here means that the interword spacing in entries with URLs can
+% stretch to four times normal. Does not have to be an integer.
+% 
+% CTLdash_repeated_names
+% "no" turns off the "dashification" of repeated (i.e., identical to those
+% of the previous entry) names. IEEE normally does this.
+% "yes" enables
+% 
+% CTLname_format_string
+% The name format control string as explained in the BibTeX style hacking
+% guide.
+% IEEE style "{f.~}{vv~}{ll}{, jj}" is the default,
+% 
+% CTL_name_latex_cmd
+% A LaTeX command that each name will be fed to (e.g., "\textsc").
+% Leave empty if no special font is desired for the names.
+% The default is empty.
+% 
+% Those fields that are not to be changed can be left out or empty.
+@IEEEtranBSTCTL{IEEEexample:BSTcontrol,
+	CTLuse_article_number     = "yes",
+	CTLuse_paper              = "yes",
+	CTLuse_forced_etal        = "no",
+	CTLmax_names_forced_etal  = "10",
+	CTLnames_show_etal        = "1",
+	CTLuse_alt_spacing        = "yes",
+	CTLalt_stretch_factor     = "4",
+	CTLdash_repeated_names    = "yes",
+	CTLname_format_string     = "{f.~}{vv~}{ll}{, jj}",
+	CTLname_latex_cmd         = ""
+};
+
+@misc{AI4Privacy2024,
+	author = {AI4Privacy},
+	title = {pii-masking-200k [Dataset]},
+	year = {2024},
+	howpublished = {\url{https://huggingface.co/datasets/ai4privacy/pii-masking-200k}},
+	note = {Accessed: 2025-10-31},
+	publisher = {Hugging Face}
+}
+
+@article{BARREDOARRIETA202082,
+	title = {Explainable Artificial Intelligence (XAI): Concepts, taxonomies, opportunities and challenges toward responsible AI},
+	journal = {Information Fusion},
+	volume = {58},
+	pages = {82-115},
+	year = {2020},
+	issn = {1566-2535},
+	doi = {https://doi.org/10.1016/j.inffus.2019.12.012},
+	url ={https://www.sciencedirect.com/science/article/pii/S1566253519308103},
+	author = {Alejandro {Barredo Arrieta} and Natalia Díaz-Rodríguez and Javier {Del Ser} and Adrien Bennetot and Siham Tabik and Alberto Barbado and Salvador Garcia and Sergio Gil-Lopez and Daniel Molina and Richard Benjamins and Raja Chatila and Francisco Herrera},
+	keywords = {Explainable Artificial Intelligence, Machine Learning, Deep Learning, Data Fusion, Interpretability, Comprehensibility, Transparency, Privacy, Fairness, Accountability, Responsible Artificial Intelligence}
+}
+
+@misc{ayci2023peakexplainableprivacyassistant,
+	title={PEAK: Explainable Privacy Assistant through Automated Knowledge Extraction}, 
+	author={Gonul Ayci and Arzucan Özgür and Murat Şensoy and Pınar Yolum},
+	year={2023},
+	eprint={2301.02079},
+	archivePrefix={arXiv},
+	primaryClass={cs.AI},
+	url={https://arxiv.org/abs/2301.02079}, 
+}
+
+@article{BARTH2017,
+	title = {The privacy paradox – Investigating discrepancies between expressed privacy concerns and actual online behavior – A systematic literature review},
+	journal = {Telematics and Informatics},
+	volume = {34},
+	number = {7},
+	pages = {1038-1058},
+	year = {2017},
+	issn = {0736-5853},
+	doi = {https://doi.org/10.1016/j.tele.2017.04.013},
+	url = {https://www.sciencedirect.com/science/article/pii/S0736585317302022},
+	author = {Susanne Barth and Menno D.T. {de Jong}},
+	keywords = {Information privacy, Privacy paradox, Decision-making, Privacy concerns, Risk, Benefit},
+	abstract = {Also known as the privacy paradox, recent research on online behavior has revealed discrepancies between user attitude and their actual behavior. More specifically: While users claim to be very concerned about their privacy, they nevertheless undertake very little to protect their personal data. This systematic literature review explores the different theories on the phenomenon known as the privacy paradox. Drawing on a sample of 32 full papers that explore 35 theories in total, we determined that a user’s decision-making process as it pertains to the willingness to divulge privacy information is generally driven by two considerations: (1) risk-benefit evaluation and (2) risk assessment deemed be none or negligible. By classifying in accordance with these two considerations, we have compiled a comprehensive model using all the variables mentioned in the discussed papers. The overall findings of the systematic literature review will investigate the nature of decision-making (rational vs. irrational) and the context in which the privacy paradox takes place, with a special focus on mobile computing. Furthermore, possible solutions and research limitation issues will be discussed.}
+}
+
+@article{Bioglio2022Privacy,
+	author  = {Bioglio, L. and Pensa, R. G.},
+	title   = {Analysis and classification of privacy-sensitive content in social media posts},
+	journal = {EPJ Data Science},
+	volume  = {11},
+	number  = {1},
+	year    = {2022},
+	doi     = {10.1140/epjds/s13688-022-00324-y}
+}
+
+@article{Boleda2020,
+	author = "Boleda, Gemma",
+	title = "Distributional Semantics and Linguistic Theory", 
+	journal= "Annual Review of Linguistics",
+	year = "2020",
+	volume = "6",
+	number = "Volume 6, 2020",
+	pages = "213-234",
+	doi = "https://doi.org/10.1146/annurev-linguistics-011619-030303",
+	url = "https://www.annualreviews.org/content/journals/10.1146/annurev-linguistics-011619-030303",
+	publisher = "Annual Reviews",
+	issn = "2333-9691",
+	type = "Journal Article",
+	keywords = "diachronic semantics",
+	keywords = "syntax–semantics interface",
+	keywords = "composition",
+	keywords = "distributional semantics",
+	keywords = "vector space models",
+	keywords = "derivational morphology",
+	keywords = "semantic change",
+	keywords = "polysemy",
+	keywords = "semantic spaces",
+	keywords = "computational semantics",
+	keywords = "vector spaces",
+	abstract = "Distributional semantics provides multidimensional, graded, empirically induced word representations that successfully capture many aspects of meaning in natural languages, as shown by a large body of research in computational linguistics; yet, its impact in theoretical linguistics has so far been limited. This review provides a critical discussion of the literature on distributional semantics, with an emphasis on methods and results that are relevant for theoretical linguistics, in three areas: semantic change, polysemy and composition, and the grammar–semantics interface (specifically, the interface of semantics with syntax and with derivational morphology). The goal of this review is to foster greater cross-fertilization of theoretical and computational approaches to language as a means to advance our collective knowledge of how it works.",
+}
+
+
+@inproceedings{Canfora2018,
+	author = {Canfora, Gerardo and Di Sorbo, Andrea and Emanuele, Enrico and Forootani, Sara and Visaggio, Corrado A.},
+	title = {A Nlp-based Solution to Prevent from Privacy Leaks in Social Network Posts},
+	year = {2018},
+	isbn = {9781450364485},
+	publisher = {Association for Computing Machinery},
+	address = {New York, NY, USA},
+	url = {https://doi.org/10.1145/3230833.3230845},
+	doi = {10.1145/3230833.3230845},
+	abstract = {Private and sensitive information is often revealed in posts appearing in Social Networks (SN). This is due to the users' willingness to increase their interactions within specific social groups, but also to a poor knowledge about the risks for privacy. We argue that technologies able to evaluate the sensitiveness of information while it is being published could enhance privacy protection by warning the user about the risks deriving from the disclosure of a certain information. To this aim, we propose a method, and an accompanying tool, to automatically intercept the sensitive information which is delivered in a social network post, through the exploitation of recurrent natural language patterns that are often used by users to disclose private data. A comparison with several machine learning techniques reveals that our method outperforms them, since it is more precise, accurate and not dependent on (i) a specific training set, or (ii) the selection of particular features.},
+	booktitle = {Proceedings of the 13th International Conference on Availability, Reliability and Security},
+	articleno = {36},
+	numpages = {6},
+	keywords = {Empirical Study, Natural Language Processing, Security and Privacy},
+	location = {Hamburg, Germany},
+	series = {ARES '18}
+}
+
+@misc{das2020,
+	title={Opportunities and Challenges in Explainable Artificial Intelligence (XAI): A Survey}, 
+	author={Arun Das and Paul Rad},
+	year={2020},
+	eprint={2006.11371},
+	archivePrefix={arXiv},
+	primaryClass={cs.CV},
+	url={https://arxiv.org/abs/2006.11371}, 
+}
+
+@misc{doshivelez2017,
+	title={Towards A Rigorous Science of Interpretable Machine Learning}, 
+	author={Finale Doshi-Velez and Been Kim},
+	year={2017},
+	eprint={1702.08608},
+	archivePrefix={arXiv},
+	primaryClass={stat.ML},
+	url={https://arxiv.org/abs/1702.08608}, 
+}
+
+@inproceedings{Evert2010,
+	author    = {Evert, Stefan},
+	title     = {Distributional Semantic Models},
+	booktitle = {NAACL HLT 2010 Tutorial Abstracts},
+	editor    = {Baldwin, Timothy and Clark, Peter and Tur, G{\"o}khan},
+	pages     = {15--18},
+	year      = {2010},
+	publisher = {Association for Computational Linguistics},
+	address   = {Los Angeles, California},
+	url       = {https://aclanthology.org/N10-4006.pdf}
+}
+
+@article{Guidotti2018,
+	author = {Guidotti, Riccardo and Monreale, Anna and Ruggieri, Salvatore and Turini, Franco and Giannotti, Fosca and Pedreschi, Dino},
+	title = {A Survey of Methods for Explaining Black Box Models},
+	year = {2018},
+	issue_date = {September 2019},
+	publisher = {Association for Computing Machinery},
+	address = {New York, NY, USA},
+	volume = {51},
+	number = {5},
+	issn = {0360-0300},
+	url = {https://doi.org/10.1145/3236009},
+	doi = {10.1145/3236009},
+	abstract = {In recent years, many accurate decision support systems have been constructed as black boxes, that is as systems that hide their internal logic to the user. This lack of explanation constitutes both a practical and an ethical issue. The literature reports many approaches aimed at overcoming this crucial weakness, sometimes at the cost of sacrificing accuracy for interpretability. The applications in which black box decision systems can be used are various, and each approach is typically developed to provide a solution for a specific problem and, as a consequence, it explicitly or implicitly delineates its own definition of interpretability and explanation. The aim of this article is to provide a classification of the main problems addressed in the literature with respect to the notion of explanation and the type of black box system. Given a problem definition, a black box type, and a desired explanation, this survey should help the researcher to find the proposals more useful for his own work. The proposed classification of approaches to open black box models should also be useful for putting the many research open questions in perspective.},
+	journal = {ACM Comput. Surv.},
+	month = aug,
+	articleno = {93},
+	numpages = {42},
+	keywords = {Open the black box, explanations, interpretability, transparent models}
+}
+
+@misc{Kaddoura2025,
+	author = {Kaddoura},
+	title = {Dataset for User Sensitive Data on Social Media},
+	year = {2025},
+	howpublished = {Mendeley Data},
+	doi = {https://doi.org/10.1016/j.techfore.2023.122789},
+	
+}
+
+@misc{Kepios2025,
+	author       = {Kepios},
+	title        = {Social Media Users},
+	year         = {2025},
+	howpublished = {\url{https://datareportal.com/social-media-users}},
+	note         = {Accessed: October 12, 2025}
+}
+
+@article{KIM2023,
+	title = {Privacy concern and its consequences: A meta-analysis},
+	journal = {Technological Forecasting and Social Change},
+	volume = {196},
+	pages = {122789},
+	year = {2023},
+	issn = {0040-1625},
+	doi = {https://doi.org/10.1016/j.techfore.2023.122789},
+	url = {https://www.sciencedirect.com/science/article/pii/S0040162523004742},
+	author = {Yeolib Kim and Seung Hyun Kim and Robert A. Peterson and Jeonghye Choi},
+	keywords = {Privacy concern, meta-analysis, Systematic review, Moderators},
+	abstract = {Concern about information privacy (“privacy concern”) and its consequences has been a frequent topic of research that spans privacy theories (e.g., privacy calculus theory) and non-privacy theories (e.g., organizational justice theory) alike. In empirical research, drawing from various theories and research designs, studies have produced widely divergent findings yet to be fully explained. Such conflicting results can misinform researchers, organizations, and policymakers about privacy concerns and what type of privacy policies and regulations should be enacted. To provide meaningful and conclusive implications, a meta-analysis of 181 independent studies (N = 99,092) was conducted to consolidate the current literature on privacy concern. The meta-analysis revealed that privacy concern exhibited significant relationships with selected consequences (e.g., trust, disclosure intentions, protection behavior). Even so, moderator analyses demonstrated that theoretical (e.g., culture) and methodological (e.g., measurement instrument) factors influence certain privacy concern relationships. Supplementary analyses revealed that the “privacy paradox” phenomenon is generalizable in that privacy concern exhibited a larger impact on behavioral intentions than on actual behavior. The theoretical and practical implications of the research findings are discussed and future research topics proposed.}
+}
+
+@article{Lumare07112024,
+	author = {N. Lumare and L. Muradyan and C. Jansberg},
+	title = {Behind the screen: the relationship between privacy concerns and social media usage},
+	journal = {Journal of Marketing Communications},
+	volume = {0},
+	number = {0},
+	pages = {1--16},
+	year = {2024},
+	publisher = {Routledge},
+	doi = {10.1080/13527266.2024.2424922},
+	URL = {   
+	https://doi.org/10.1080/13527266.2024.2424922
+	},
+	eprint = { 
+	https://doi.org/10.1080/13527266.2024.2424922
+	}
+}
+
+@ARTICLE{MaChen2023,
+	author={Ma, Shuai and Chen, Chen},
+	title={Are digital natives overconfident in their privacy literacy? Discrepancy between self-assessed and actual privacy literacy, and their impacts on privacy protection behavior},     
+	journal={Frontiers in Psychology},      
+	volume={Volume 14 - 2023},
+	year={2023},
+	url={https://doi.org/10.3389/fpsyg.2023.1224168},
+	doi={10.3389/fpsyg.2023.1224168},
+	issn={1664-1078},
+	abstract={Privacy literacy is recognized as a crucial skill for safeguarding personal privacy online. However, self-assessed privacy literacy often diverges from actual literacy, revealing the presence of cognitive biases. The protection motivation theory (PMT) is widely used to explain privacy protection behavior, positing that whether individuals take defensive measures depends on their cognitive evaluation of threats and coping capabilities. However, the role of cognitive biases in this process has been understudied in previous research. This study focuses on Chinese digital natives and examines the differential impacts of subjective and objective privacy literacy on privacy protection behavior, as well as the role of cognitive biases in privacy decision-making. The results show that there is no significant correlation between subjective and objective privacy literacy, and a bias exists. When privacy concern is used as a mediating variable, there are significant differences in the paths through which subjective and objective privacy literacy influence privacy protection behavior. Furthermore, privacy literacy overconfidence moderates the relationship between privacy concern and privacy protection behavior. The findings confirm the influence of cognitive biases in privacy behavior decision-making and extend the PMT. This study also calls for the government to enhance privacy literacy training for digital natives to improve their privacy protection capabilities.}
+}
+
+@ARTICLE{Mahmoodi2018,
+	author={Mahmoodi, Jasmin  and Čurdová, Jitka  and Henking, Christoph  and Kunz, Marvin  and Matić, Karla  and Mohr, Peter  and Vovko, Maja },     
+	title={Internet Users’ Valuation of Enhanced Data Protection on Social Media: Which Aspects of Privacy Are Worth the Most?},
+	journal={Frontiers in Psychology}, 
+	volume={Volume 9 - 2018},
+	year={2018},
+	url={https://doi.org/10.3389/fpsyg.2018.01516},
+	doi={10.3389/fpsyg.2018.01516},
+	issn={1664-1078},
+	abstract={As the development of the Internet and social media has led to pervasive data collection and usage practices, consumers’ privacy concerns have increasingly grown stronger. While previous research has investigated consumer valuation of personal data and privacy, only few studies have investigated valuation of different privacy aspects (e.g., third party sharing). Addressing this research gap in the literature, the present study explores Internet users’ valuations of three different privacy aspects on a social networking service (i.e., Facebook), which are commonly captured in privacy policies (i.e., data collection, data control, and third party sharing). A total of 350 participants will be recruited for an experimental online study. The experimental design will consecutively contrast a conventional, free-of-charge version of Facebook with four hypothetical, privacy-enhanced premium versions of the same service. The privacy-enhanced premium versions will offer 1) restricted data collection on side of the company; 2) enhanced data control for users; and 3) no third party sharing, respectively. A fourth premium version offers full protection of all three privacy aspects. Participants’ valuation of the privacy aspects captured in the premium versions will be quantified measuring willingness-to-pay. Additionally, a psychological test battery will be employed to examine the psychological mechanisms (e.g., privacy concerns, trust and risk perceptions) underlying the valuation of privacy. Overall, this study will offer insights into valuation of different privacy aspects, thus providing valuable suggestions for economically sustainable privacy enhancements and alternative business models that are beneficial to consumers, businesses, practitioners, and policymakers, alike.}
+}
+
+@ARTICLE{Mohale2025,
+	author={Mohale, Vincent Zibi  and Obagbuwa, Ibidun Christiana },         
+	title={A systematic review on the integration of explainable artificial intelligence in intrusion detection systems to enhancing transparency and interpretability in cybersecurity},        
+	journal={Frontiers in Artificial Intelligence},        
+	volume={Volume 8 - 2025},
+	year={2025},
+	url={https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2025.1526221},
+	doi={10.3389/frai.2025.1526221},
+	issn={2624-8212},
+	abstract={The rise of sophisticated cyber threats has spurred advancements in Intrusion Detection Systems (IDS), which are crucial for identifying and mitigating security breaches in real-time. Traditional IDS often rely on complex machine learning algorithms that lack transparency despite their high accuracy, creating a “black box” effect that can hinder the analysts’ understanding of their decision-making processes. Explainable Artificial Intelligence (XAI) offers a promising solution by providing interpretability and transparency, enabling security professionals to understand better, trust, and optimize IDS models. This paper presents a systematic review of the integration of XAI in IDS, focusing on enhancing transparency and interpretability in cybersecurity. Through a comprehensive analysis of recent studies, this review identifies commonly used XAI techniques, evaluates their effectiveness within IDS frameworks, and examines their benefits and limitations. Findings indicate that rule-based and tree-based XAI models are preferred for their interpretability, though trade-offs with detection accuracy remain challenging. Furthermore, the review highlights critical gaps in standardization and scalability, emphasizing the need for hybrid models and real-time explainability. The paper concludes with recommendations for future research directions, suggesting improvements in XAI techniques tailored for IDS, standardized evaluation metrics, and ethical frameworks prioritizing security and transparency. This review aims to inform researchers and practitioners about current trends and future opportunities in leveraging XAI to enhance IDS effectiveness, fostering a more transparent and resilient cybersecurity landscape.}}
+
+@article{Pais2022NLPPlatform,
+	author  = {Pais, S. and Cordeiro, J. and Jamil, M. L.},
+	title   = {NLP-based platform as a service: A brief review},
+	journal = {Journal of Big Data},
+	volume  = {9},
+	number  = {1},
+	year    = {2022},
+	doi     = {10.1186/s40537-022-00603-5}
+}
+
+@article{QORICH2025,
+	title = {Lightweight advanced deep-learning models for stress detection on social media},
+	journal = {Engineering Applications of Artificial Intelligence},
+	volume = {140},
+	pages = {109720},
+	year = {2025},
+	issn = {0952-1976},
+	doi = {https://doi.org/10.1016/j.engappai.2024.109720},
+	url = {https://www.sciencedirect.com/science/article/pii/S0952197624018785},
+	author = {Mohammed Qorich and Rajae {El Ouazzani}},
+	keywords = {Deep-learning, Mental health, Natural language processing, Social media, Stress, Text classification},
+	abstract = {Nowadays, stress reveals itself as a ubiquitous presence, manifesting in novel forms in our modern daily life. Indeed, digital platforms and social media collect various impressions, reactions, and feelings that could provide valuable real-time sentiment data. Nevertheless, understanding stress and mental states among people is difficult because it relies on self-reporting and detecting related expressions, statements, and articulations. In this paper, we consider extracting nuanced insights and stress expressions from Reddit and Twitter posts using lightweight advanced deep-learning methods and Bidirectional Encoder Representations from Transformers (BERT) embeddings. Our findings highlight the potency of transformer BERT models, whether utilized as embedding feature extractors or as text sentiment classifiers. Moreover, the proposed lightweight deep architectural models promoted the field of stress detection in social media, achieving high classification performance. Practically, the BERT Electra model reached 85.67% accuracy on the small Reddit dataset, while our Convolutional Neural Network (CNN) model obtained 97.62% on the large Twitter dataset. Our contributions are not only restricted to the scientific understanding of stress but also extend to the well-being of individuals and global mental health.}
+}
+
+@misc{sanh2020,
+	title={DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter}, 
+	author={Victor Sanh and Lysandre Debut and Julien Chaumond and Thomas Wolf},
+	year={2020},
+	eprint={1910.01108},
+	archivePrefix={arXiv},
+	primaryClass={cs.CL},
+	url={https://arxiv.org/abs/1910.01108}, 
+}
+
+@misc{Statista2024,
+	author = {{The Statistics Portal. Statista}},
+	title  = {Social media user-generated content},
+	howpublished = {\url{https://www.statista.com/markets/424/topic/540/social-media-user-generated-content/}},
+	note   = {Accessed: 2025-10-31}
+}
+
+@article{Wheatley2016,
+	author  = {Wheatley, S. and Maillart, T. and Sornette, D.},
+	title   = {The extreme risk of personal data breaches and the erosion of privacy},
+	journal = {The European Physical Journal B},
+	volume  = {89},
+	number  = {1},
+	year    = {2016},
+	doi     = {10.1140/epjb/e2015-60754-4}
+}
+
+@article{Wang2024,
+	author={Wang, Ching-Hao and Huang, Kang-Yang and Yao, Yi and Chen, Jun-Cheng and Shuai, Hong-Han and Cheng, Wen-Huang},
+	journal={IEEE Consumer Electronics Magazine}, 
+	title={Lightweight Deep Learning: An Overview}, 
+	year={2024},
+	volume={13},
+	number={4},
+	pages={51-64},
+	keywords={Quantization (signal);Computational modeling;Training;Neurons;Computer architecture;Deep learning;Costs},
+	doi={10.1109/MCE.2022.3181759}}

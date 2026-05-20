@@ -1,0 +1,11 @@
+\textbf {\underline {FIGURE}}~\hfill \textbf {\underline {PAGE}}\par 
+\contentsline {figure}{\numberline {1}{\ignorespaces System Design Diagram}}{8}{}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Training Pipeline Diagram}}{9}{}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Explainability Diagram}}{10}{}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Sample UI Design}}{11}{}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Methodology Workflow Diagram}}{12}{}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Inference latency comparison between BERT and DistilBERT}}{31}{}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Main browser extension interface showing classification result and highlighted tokens}}{35}{}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Loading screen displayed while the system processes the input text}}{36}{}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Information page 1 describing the system and its functionality}}{36}{}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Information page continuation describing SHAP}}{37}{}%
